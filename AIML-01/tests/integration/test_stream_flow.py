@@ -23,7 +23,8 @@ pytestmark = pytest.mark.integration
     not os.getenv("KAFKA_BOOTSTRAP"), reason="set KAFKA_BOOTSTRAP to run the stream test"
 )
 def test_publish_consume_score_persist():
-    settings = Settings()
+    # Force the alert path regardless of how the demo model scores this row.
+    settings = Settings(alert_threshold=0.0)
     engine = make_engine(settings.database_url)
     init_db(engine)
     session_factory = make_session_factory(engine)
