@@ -14,9 +14,7 @@ from feast import Entity, FeatureView, Field, FileSource, ValueType
 from feast.types import Float32
 
 CARD = Entity(name="card", join_keys=["card_id"], value_type=ValueType.STRING)
-TRANSACTION = Entity(
-    name="transaction", join_keys=["transaction_id"], value_type=ValueType.STRING
-)
+TRANSACTION = Entity(name="transaction", join_keys=["transaction_id"], value_type=ValueType.STRING)
 
 FEATURE_GROUPS = {
     "txn_velocity": ["velocity_1h", "velocity_24h", "unique_devices_24h"],

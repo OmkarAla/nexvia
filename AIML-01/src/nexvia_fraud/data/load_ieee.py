@@ -37,12 +37,8 @@ TRANSACTION_COLUMNS = [
 
 def load_ieee(data_dir: str | Path, limit: int | None = None, seed: int = 7) -> pd.DataFrame:
     data_dir = Path(data_dir)
-    transactions = pd.read_csv(
-        data_dir / "train_transaction.csv", usecols=TRANSACTION_COLUMNS
-    )
-    identity = pd.read_csv(
-        data_dir / "train_identity.csv", usecols=["TransactionID", "DeviceInfo"]
-    )
+    transactions = pd.read_csv(data_dir / "train_transaction.csv", usecols=TRANSACTION_COLUMNS)
+    identity = pd.read_csv(data_dir / "train_identity.csv", usecols=["TransactionID", "DeviceInfo"])
     merged = transactions.merge(identity, on="TransactionID", how="left")
 
     if limit is not None and limit < len(merged):
@@ -179,8 +175,7 @@ def main() -> None:
     write_eda_report(summary, args.eda)
     Path(args.json).write_text(json.dumps(summary, indent=2, default=str))
     print(
-        f"wrote {len(frame):,} transactions to {out}; "
-        f"fraud rate {summary['fraud_rate_used']:.3%}"
+        f"wrote {len(frame):,} transactions to {out}; fraud rate {summary['fraud_rate_used']:.3%}"
     )
 
 

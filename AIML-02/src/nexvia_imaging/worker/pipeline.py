@@ -86,9 +86,7 @@ def process_study(
         mask = segmenter.segment(volume)
         if int(mask.sum()) > 0:
             middle_index = min(len(mask) - 1, len(mask) // 2)
-            ordered = sorted(
-                datasets, key=lambda item: int(getattr(item, "InstanceNumber", 0))
-            )
+            ordered = sorted(datasets, key=lambda item: int(getattr(item, "InstanceNumber", 0)))
             display = to_display_image(ordered[middle_index])
             segmentation = segmenter.overlay_slice(display, mask[middle_index])
             relative = Path(study_uid) / "segmentation.png"

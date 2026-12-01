@@ -74,8 +74,7 @@ def prepare_matrix(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Ser
     feature_columns = [
         column
         for column in frame.columns
-        if column not in excluded
-        and pd.api.types.is_numeric_dtype(frame[column])
+        if column not in excluded and pd.api.types.is_numeric_dtype(frame[column])
     ]
     matrix = frame[feature_columns].replace([np.inf, -np.inf], np.nan)
 

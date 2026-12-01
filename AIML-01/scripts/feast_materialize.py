@@ -14,9 +14,7 @@ def main() -> None:
     settings = get_settings()
     parser = argparse.ArgumentParser(description="Apply and materialize Feast")
     parser.add_argument("--repo", default=settings.feast_repo_path)
-    parser.add_argument(
-        "--features", default="data/features/transaction_features.parquet"
-    )
+    parser.add_argument("--features", default="data/features/transaction_features.parquet")
     args = parser.parse_args()
 
     table = pd.read_parquet(args.features)

@@ -16,9 +16,7 @@ def _write_raw(tmp_path):
             "isFraud": [0, 1, 0],
         }
     )
-    identity = pd.DataFrame(
-        {"TransactionID": [1, 3], "DeviceInfo": ["Windows", "iOS"]}
-    )
+    identity = pd.DataFrame({"TransactionID": [1, 3], "DeviceInfo": ["Windows", "iOS"]})
     transactions.to_csv(tmp_path / "train_transaction.csv", index=False)
     identity.to_csv(tmp_path / "train_identity.csv", index=False)
 

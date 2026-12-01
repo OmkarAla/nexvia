@@ -48,9 +48,7 @@ class FeastFeatureService:
                     features=transaction_refs(),
                     entity_rows=[{"transaction_id": transaction_id}],
                 ).to_dict()
-                values = {
-                    feature: response.get(feature, [None])[0] for feature in ALL_FEATURES
-                }
+                values = {feature: response.get(feature, [None])[0] for feature in ALL_FEATURES}
                 if all(value is not None for value in values.values()):
                     return {feature: float(value) for feature, value in values.items()}
             except Exception:  # noqa: BLE001 - fall through to the local provider
@@ -77,17 +75,13 @@ def load_training_matrix(df: pd.DataFrame, repo_path: str | Path) -> pd.DataFram
             "event_timestamp": pd.to_datetime(df["event_time"], utc=True),
         }
     )
-    result = store.get_historical_features(
-        entity_df=entity_df, features=transaction_refs()
-    ).to_df()
+    result = store.get_historical_features(entity_df=entity_df, features=transaction_refs()).to_df()
     result = result.set_index("transaction_id")
     ordered = result.reindex(df["transaction_id"].astype(str))
     return ordered[ALL_FEATURES].reset_index(drop=True)
 
 
-def apply_and_materialize(
-    repo_path: str | Path, start: pd.Timestamp, end: pd.Timestamp
-) -> None:
+def apply_and_materialize(repo_path: str | Path, start: pd.Timestamp, end: pd.Timestamp) -> None:
     store = FeatureStore(repo_path=str(repo_path))
     store.apply([CARD, TRANSACTION, *views, build_transaction_view()])
     store.materialize(start_date=start, end_date=end)

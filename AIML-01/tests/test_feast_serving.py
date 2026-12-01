@@ -57,9 +57,7 @@ def test_online_lookup_matches_offline_table(feast_repo):
             transaction_id=row.transaction_id,
         )
         for feature in ALL_FEATURES:
-            assert actual[feature] == pytest.approx(
-                float(getattr(row, feature)), rel=1e-5
-            )
+            assert actual[feature] == pytest.approx(float(getattr(row, feature)), rel=1e-5)
 
 
 def test_unknown_transaction_falls_back(feast_repo):
@@ -102,7 +100,5 @@ def test_training_matrix_matches_local(feast_repo):
             row.addr_id,
         )
         for feature in local.feature_names():
-            assert matrix.iloc[index][feature] == pytest.approx(
-                expected[feature], rel=1e-5
-            )
+            assert matrix.iloc[index][feature] == pytest.approx(expected[feature], rel=1e-5)
     assert len(transaction_refs()) == 13
