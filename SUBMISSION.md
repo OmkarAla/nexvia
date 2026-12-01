@@ -14,7 +14,7 @@ One public repository containing both allotted projects:
 
 - Fraud: [`AIML-01/README.md`](AIML-01/README.md) - `cd AIML-01 && docker compose up --build`
 - Imaging: [`AIML-02/README.md`](AIML-02/README.md) - `cd AIML-02 && docker compose up --build`
-- Screenshots: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) Â· [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
+- Screenshots: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
 - Design and plans: [`docs/superpowers/`](docs/superpowers/)
 - Dataset setup: [`docs/data-setup.md`](docs/data-setup.md)
 
@@ -57,7 +57,8 @@ One public repository containing both allotted projects:
 |---|---|
 | Working demo | Both apps run offline; fraud also deployed on kind |
 | README + architecture + API + model card + limitations | Both projects |
-| Tests | 81 backend (fraud), 38 backend (imaging), 12 + 2 frontend |
+| CI | `Fraud CI` and `Imaging CI` both green on `main` |
+| Tests | 84 backend (fraud, incl. 3 integration), 38 backend (imaging), 12 + 2 frontend |
 | Screenshots | Both projects |
 | 10-minute deck | `presentations/AIML-01.pptx`, `presentations/AIML-02.pptx` |
 | Individual reflections | `AIML-01/reflections/omkar-ala.md`, `AIML-02/reflections/omkar-ala.md` |
@@ -66,7 +67,7 @@ One public repository containing both allotted projects:
 
 ## Metrics
 
-Fraud (`demo-001`, test window):
+Fraud (`demo-002-feast`, test window):
 
 | Scores | PR-AUC | ROC-AUC |
 |---|---|---|

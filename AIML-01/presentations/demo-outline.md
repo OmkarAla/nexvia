@@ -8,7 +8,7 @@
 
 ## 0:40–2:00 — Architecture
 
-- Producer → Kafka → consumer → feature service → XGBoost → Postgres → dashboard.
+- Producer → Kafka → consumer → feature service (Feast or in-process) → XGBoost + GraphSAGE blend → Postgres → dashboard.
 - One scoring function shared by the consumer and the API.
 - At-least-once delivery + idempotent writes.
 
@@ -23,10 +23,12 @@
 ## 4:30–6:00 — Model evidence
 
 - Time-based split, prevalence 6.4%.
-- PR-AUC 0.771 vs baseline 0.064; ROC-AUC 0.893.
-- Precision/recall at 1% FPR; precision@100.
+- XGBoost PR-AUC 0.740; blended PR-AUC 0.839; ROC-AUC 0.893.
+- GNN card PR-AUC 0.582, evaluated on a pre-test graph with no future edges.
+- Precision/recall at 1% FPR; precision@100 0.48.
 - Why PR-AUC, not accuracy or ROC-AUC alone.
-- Best iteration 43/300 — why the scorer passes `iteration_range`.
+- Best iteration 17/300 — why the scorer passes `iteration_range`.
+- IEEE-CIS 30k-row sample: PR-AUC 0.455, as a real-data sanity check.
 
 ## 6:00–7:00 — Correctness stories
 
@@ -37,16 +39,16 @@
 
 ## 7:00–8:00 — Limits
 
-- Synthetic data, no delayed labels, one time split.
-- No Feast/GNN/drift/K8s yet — next phase.
-- No auth; do not expose publicly.
-- Audit truncation is undetectable.
+- Synthetic data, no delayed labels, one time split, no calibration.
+- IEEE-CIS model uses a 30k-row sample for runtime reasons.
+- Feast serving is transaction-keyed; a streaming card-state writer is still open.
+- No auth; do not expose publicly. Audit truncation is detectable only through the stored head row.
 
 ## 8:00–9:00 — What I would do next
 
-- Feast parity test, then the GNN and the OOF stacker.
-- Evidently drift + a human-gated retraining request.
-- Rolling-origin validation and calibration.
+- Streaming feature writer for card state; rolling-origin validation and calibration.
+- Authentication, rate limiting, and external audit anchoring.
+- Cloud deployment hardening (ingress, TLS, autoscaling).
 
 ## 9:00–10:00 — Questions
 

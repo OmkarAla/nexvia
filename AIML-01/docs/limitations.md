@@ -29,13 +29,13 @@ This is a vertical slice. The following are deliberate gaps, not oversights.
 - **No authentication.** The design calls for a seeded demo JWT with three roles; the slice ships without auth and must not be exposed publicly as-is.
 - **No rate limiting** and no request size limits beyond Pydantic validation.
 - **Audit chain truncation is detectable only through the stored head row.** The chain verifier checks the head hash, so deleting a tail row breaks verification unless an attacker also edits `audit_head` in the same database. External anchoring is not implemented.
-- **Dashboard has two views.** There is no separate model/drift page, audit page, or linked-entity graph yet; the audit is available via `/audit`.
+- **Dashboard scope.** The UI covers live feed, case queue, case detail, and model health. There is no separate audit page or linked-entity graph; the audit is available via `/audit`.
 
 ## Operations
 
 - **CPU only.** Latency was measured on one dev machine with SQLite at ~51 req/s sequential. It is not a capacity claim.
 - **Hosted deployment deferred.** Render/Vercel/Upstash/R2 configuration is not part of this slice.
-- **Kubernetes deferred.** Fraud requires manifests in the final submission; none exist yet.
+- **Kubernetes is single-node only.** The manifests target kind/Docker Desktop; there is no cloud ingress, TLS, autoscaling, or managed-service configuration.
 - **Free-tier behavior untested.** Cold starts, ephemeral disks, and managed Kafka quotas are unmeasured.
 
 ## Security and privacy
@@ -44,6 +44,6 @@ This is a vertical slice. The following are deliberate gaps, not oversights.
 - Secrets are environment variables; no secret scanning is configured.
 - Dependency and container scanning are not configured.
 
-## Next phase
+## Remaining production work
 
-Per the design doc Â§12: Feast, GNN + blender, Evidently drift, retraining requests, K8s manifests, then the imaging repo.
+Streaming feature writer for card state; rolling-origin validation and calibration; authentication, rate limiting, and external audit anchoring; cloud deployment hardening (ingress, TLS, autoscaling).

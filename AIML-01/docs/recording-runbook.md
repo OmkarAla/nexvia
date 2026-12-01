@@ -23,7 +23,7 @@ curl "http://127.0.0.1:8000/alerts?status=open&min_score=0.5&limit=5"
 curl http://127.0.0.1:8000/drift/latest
 ```
 
-You should see `model_version: demo-001`, roughly 30 open alerts, and a drift report around 46%.
+You should see `model_version: demo-002-feast`, roughly 30 open alerts, and a drift report around 46%.
 
 ## 2. Start the dashboard (Terminal 2)
 

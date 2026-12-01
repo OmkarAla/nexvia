@@ -64,7 +64,7 @@ import os
 os.environ["KAGGLE_API_TOKEN"] = userdata.get("KAGGLE_API_TOKEN")
 ```
 
-Checkpoints and small metric artifacts go to the repo's `reports/`; datasets and checkpoints stay out of git (GitHub Releases for weights).
+Checkpoints and small metric artifacts go to the repo's `reports/`; datasets stay out of git. The small demo checkpoints needed by the offline demo are committed under `AIML-02/artifacts/demo/`; larger training checkpoints belong in GitHub Releases.
 
 ## Licensing
 

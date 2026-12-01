@@ -45,7 +45,7 @@
 ## 8:00–9:00 — Limits and next
 
 - Single dataset, sample subset, label noise, no external validation, no bias analysis.
-- 3D U-Net training code + Colab notebook; serving integration is pending a trained checkpoint.
+- 3D U-Net trained on MSD spleen (Dice 0.922); inference writes a mask overlay when a spleen is found.
 - Cornerstone3D path with rendered-slice fallback for constrained environments.
 
 ## 9:00–10:00 — Questions

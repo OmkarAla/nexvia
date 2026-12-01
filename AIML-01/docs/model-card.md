@@ -1,4 +1,4 @@
-# Model card - demo-001
+# Model card - demo-002-feast
 
 ## Demo model
 
@@ -111,7 +111,7 @@ Test metrics use embeddings from a graph built only from rows **before** the tes
 
 ## Blender
 
-A logistic regression maps `[logit(p_xgb), logit(p_gnn)]` to a final probability. It is fit on the validation time window (500 transactions): coefficients â‰ˆ [0.91, 1.43], intercept â‰ˆ âˆ’3.96.
+A logistic regression maps `[logit(p_xgb), logit(p_gnn)]` to a final probability. It is fit on the validation time window (500 transactions): coefficients ≈ [0.91, 1.43], intercept ≈ −3.96.
 
 Transaction-level results on the test window (999 of 1,000 rows have a GNN score):
 

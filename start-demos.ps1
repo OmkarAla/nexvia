@@ -2,7 +2,7 @@
 # Usage: powershell -ExecutionPolicy Bypass -File .\start-demos.ps1
 
 $ErrorActionPreference = "Stop"
-$root = "D:\nexvia"
+$root = $PSScriptRoot
 
 Write-Host "Resetting fraud demo data..."
 Set-Location "$root\AIML-01"

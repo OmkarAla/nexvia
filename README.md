@@ -1,30 +1,33 @@
 # Nexvia - AI/ML Portfolio
 
+[![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
+[![Imaging CI](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml)
+
 Single submission repository containing both allotted projects. Each project lives in its own folder with its own README, tests, and deliverables.
 
 | Folder | Brief | Course project | Project | Status |
 |---|---|---|---|---|
 | [`AIML-01/`](AIML-01/) | AIML-01 | Project 2 | Nexvia Fraud - real-time fraud detection | **Built** |
-| [`AIML-02/`](AIML-02/) | AIML-02 | Project 1 | Nexvia Imaging - medical imaging | **Next** |
+| [`AIML-02/`](AIML-02/) | AIML-02 | Project 1 | Nexvia Imaging - medical imaging | **Built** |
 
-> Both are education projects. The fraud system runs on synthetic data; the imaging system will use public research datasets with an explicit "not for clinical use" notice.
+> Both are education projects. The fraud system runs on synthetic data; the imaging system uses public research datasets with an explicit "not for clinical use" notice.
 
 ## Repository layout
 
 ```
 .
-â”œâ”€â”€ AIML-01/               # project 2: fraud (complete)
-â”‚   â”œâ”€â”€ src/nexvia_fraud/  # API, streaming, features, models, drift, audit
-â”‚   â”œâ”€â”€ dashboard/         # React + Vite review UI
-â”‚   â”œâ”€â”€ tests/             # unit + integration
-â”‚   â”œâ”€â”€ artifacts/demo/    # trained XGBoost, GraphSAGE, blend, reference data
-â”‚   â”œâ”€â”€ docker-compose.yml
-â”‚   â”œâ”€â”€ k8s/               # Kustomize manifests
-â”‚   â””â”€â”€ docs/              # architecture, API, model card, limitations
-â”œâ”€â”€ AIML-02/               # project 1: imaging (scaffold)
-â”œâ”€â”€ docs/superpowers/      # design spec and implementation plans
-â”œâ”€â”€ .github/workflows/     # CI for the whole repository
-â””â”€â”€ README.md
+├── AIML-01/               # project 2: fraud (complete)
+│   ├── src/nexvia_fraud/  # API, streaming, features, models, drift, audit
+│   ├── dashboard/         # React + Vite review UI
+│   ├── tests/             # unit + integration
+│   ├── artifacts/demo/    # trained XGBoost, GraphSAGE, blend, reference data
+│   ├── docker-compose.yml
+│   ├── k8s/               # Kustomize manifests
+│   └── docs/              # architecture, API, model card, limitations
+├── AIML-02/               # project 1: imaging (complete)
+├── docs/superpowers/      # design spec and implementation plans
+├── .github/workflows/     # CI for the whole repository
+└── README.md
 ```
 
 ## Quickstart - fraud project
@@ -59,7 +62,7 @@ Full details, metrics, architecture diagrams, and limitations are in [`AIML-01/R
 |---|---|
 | ![Fraud case](AIML-01/docs/screenshots/fraud-case-detail.png) | ![Imaging viewer](AIML-02/docs/screenshots/imaging-cr-clean.png) |
 
-More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) Â· [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
+More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
 
 ## What is demonstrated
 
@@ -73,14 +76,24 @@ More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) Â· [`AIML-02/docs
 
 ## Tests
 
+Fraud:
+
 ```bash
 cd AIML-01
-python -m pytest -m "not integration" -q   # 71 unit tests
-python -m pytest -m integration -q          # requires Docker services
-cd dashboard && npm test && npm run build
+python -m pytest -m "not integration" -q   # 81 unit tests
+python -m pytest -m integration -q          # 3 tests, requires Docker services
+cd dashboard && npm test && npm run build   # 12 frontend tests
 ```
 
-CI runs the unit and dashboard suites on every push; the integration suite runs on `workflow_dispatch` and nightly.
+Imaging:
+
+```bash
+cd AIML-02
+python -m pytest -q                         # 38 backend tests
+cd dashboard && npm test && npm run build   # 2 frontend tests
+```
+
+CI runs both Python and dashboard suites on every push; the fraud integration suite runs on `workflow_dispatch` and nightly. See [`fraud-ci.yml`](.github/workflows/fraud-ci.yml) and [`imaging-ci.yml`](.github/workflows/imaging-ci.yml).
 
 ## Documentation
 
@@ -99,7 +112,7 @@ The original design proposed two standalone repositories. The evaluation allows 
 
 ## Data and ethics
 
-No Kaggle or medical data is redistributed. Demo fraud data is generated deterministically by `AIML-01/src/nexvia_fraud/data/generate_demo.py`. The imaging project will use public research datasets under their licenses and will carry a prominent non-clinical-use notice.
+No Kaggle or medical data is redistributed. Demo fraud data is generated deterministically by `AIML-01/src/nexvia_fraud/data/generate_demo.py`. The imaging project uses public research datasets under their licenses and carries a prominent non-clinical-use notice.
 
 ## Repository conventions
 

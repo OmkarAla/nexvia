@@ -112,7 +112,7 @@ erDiagram
 
 ```mermaid
 flowchart LR
-    T[training transactions] --> G[HeteroData<br/>card Â· device Â· email Â· addr]
+    T[training transactions] --> G[HeteroData<br/>card · device · email · addr]
     G --> S[GraphSAGE<br/>2 x SAGEConv]
     S --> P[gnn_card_scores.parquet]
     X[XGBoost probability] --> B[logistic blend<br/>log-odds]

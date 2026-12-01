@@ -7,7 +7,7 @@ All timestamps are ISO-8601 UTC with a `Z` suffix; inputs with another offset ar
 ## GET /health
 
 ```json
-{ "status": "ok", "model_version": "demo-001" }
+{ "status": "ok", "model_version": "demo-002-feast" }
 ```
 
 ## POST /score
@@ -37,7 +37,7 @@ Response:
   "transaction_id": "txn-000123",
   "score": 0.83,
   "mode": "xgb_only",
-  "model_version": "demo-001",
+  "model_version": "demo-002-feast",
   "top_features": [
     { "feature": "device_share_count", "value": 4.0, "contribution": 0.61 }
   ]
