@@ -43,7 +43,7 @@ Without Docker:
 
 ```bash
 cd AIML-01
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,gnn]"
 python -m nexvia_fraud.data.generate_demo --n 5000 --out data/demo/transactions.csv
 python -m nexvia_fraud.models.train --data data/demo/transactions.csv --out artifacts/demo --run-id demo-001
 python -m nexvia_fraud.models.gnn --data data/demo/transactions.csv --out artifacts/demo --run-id demo-gnn-001

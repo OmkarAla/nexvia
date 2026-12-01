@@ -1,7 +1,7 @@
 .PHONY: setup data train gnn up down demo test lint k8s
 
 setup:
-	python -m pip install -e ".[dev]"
+	python -m pip install -e ".[dev,gnn]"
 
 data:
 	python -m nexvia_fraud.data.generate_demo --n 5000 --out data/demo/transactions.csv

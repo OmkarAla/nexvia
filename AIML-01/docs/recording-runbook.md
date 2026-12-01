@@ -6,7 +6,7 @@ Target: one 5–8 minute narrated screen recording of AIML-01. Do not commit the
 
 ```powershell
 cd D:\nexvia\AIML-01
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,gnn]"
 Remove-Item data\dev.db -ErrorAction SilentlyContinue
 $env:DATABASE_URL = "sqlite:///./data/dev.db"
 python scripts/seed.py --limit 600
