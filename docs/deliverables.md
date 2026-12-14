@@ -9,6 +9,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 
 ## Start here
 
+- Static showcase (snapshot): <https://nexvia-showcase.vercel.app/>
 - Fraud: [`AIML-01/README.md`](../AIML-01/README.md) - `cd AIML-01 && docker compose up --build`
 - Imaging: [`AIML-02/README.md`](../AIML-02/README.md) - `cd AIML-02 && docker compose up --build`
 - Architecture decisions: [`docs/decisions.md`](decisions.md)

@@ -5,6 +5,8 @@
 
 Two end-to-end machine learning systems built during a project-based internship: real-time fraud detection and AI-assisted medical imaging. Each project lives in its own folder with its own README, tests, and deliverables.
 
+**Static showcase:** <https://nexvia-showcase.vercel.app/> ([source](showcase/), snapshot — see [Static showcase](#static-showcase)).
+
 | Folder | Domain | Project | Status |
 |---|---|---|---|
 | [`AIML-01/`](AIML-01/) | Fraud detection | Fraud Platform - real-time transaction scoring and case review | **Built** |
