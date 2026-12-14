@@ -67,25 +67,20 @@ More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/s
 ## Static showcase
 
 [`showcase/`](showcase/) is a zero-build static portfolio site with real screenshots and
-metrics from this repository: **<https://omkarala.github.io/nexvia/>**.
+metrics from this repository: **<https://nexvia-showcase.vercel.app/>** (Vercel Hobby,
+no card needed).
 
 It is a showcase snapshot, not the running system. The live stacks are reproduced with the
-Compose commands in [`docs/deploy.md`](docs/deploy.md). The site is served from
-`showcase/` by the [`Showcase Pages`](.github/workflows/showcase-pages.yml) workflow.
+Compose commands in [`docs/deploy.md`](docs/deploy.md). The site is deployed from
+`showcase/` on Vercel.
 
-Deploying it yourself (no card needed):
-
-1. Push the repository to `main`.
-2. On GitHub: **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
-3. Run the **Showcase Pages** workflow (or push a change under `showcase/`).
-4. Open `https://<user>.github.io/nexvia/`.
-
-Alternative (Vercel Hobby, free):
+Deploying or redeploying it yourself:
 
 1. Go to <https://vercel.com>, choose **Add New -> Project**, and import this GitHub repo.
 2. Set **Root Directory** to `showcase`, **Framework Preset** to `Other`, leave the build
    command empty, and set **Output Directory** to `.`.
-3. Deploy. Vercel prints the public URL.
+3. Deploy. Vercel prints the public URL; pushes to `main` that touch `showcase/` redeploy
+   automatically.
 
 The site has no build step or environment variables. To update screenshots, edit files in
 `showcase/` and regenerate the images in `showcase/assets/` from the running stacks.
