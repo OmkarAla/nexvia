@@ -64,6 +64,32 @@ Full details, metrics, architecture diagrams, and limitations are in [`AIML-01/R
 
 More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
 
+## Static showcase
+
+[`showcase/`](showcase/) is a zero-build static portfolio site with real screenshots and
+metrics from this repository: **<https://omkarala.github.io/nexvia/>**.
+
+It is a showcase snapshot, not the running system. The live stacks are reproduced with the
+Compose commands in [`docs/deploy.md`](docs/deploy.md). The site is served from
+`showcase/` by the [`Showcase Pages`](.github/workflows/showcase-pages.yml) workflow.
+
+Deploying it yourself (no card needed):
+
+1. Push the repository to `main`.
+2. On GitHub: **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
+3. Run the **Showcase Pages** workflow (or push a change under `showcase/`).
+4. Open `https://<user>.github.io/nexvia/`.
+
+Alternative (Vercel Hobby, free):
+
+1. Go to <https://vercel.com>, choose **Add New -> Project**, and import this GitHub repo.
+2. Set **Root Directory** to `showcase`, **Framework Preset** to `Other`, leave the build
+   command empty, and set **Output Directory** to `.`.
+3. Deploy. Vercel prints the public URL.
+
+The site has no build step or environment variables. To update screenshots, edit files in
+`showcase/` and regenerate the images in `showcase/assets/` from the running stacks.
+
 ## What is demonstrated
 
 - **Streaming correctness:** at-least-once Kafka delivery, idempotent writes, fail-fast consumer.

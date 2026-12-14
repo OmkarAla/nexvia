@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI/ML Portfolio — Omkar Ala</title>
+  <meta name="description" content="Two machine-learning systems built during a project-based internship: a real-time fraud platform and a medical imaging review platform.">
+  <meta property="og:title" content="AI/ML Portfolio — Omkar Ala">
+  <meta property="og:description" content="A real-time fraud platform and a medical imaging review platform, with code, tests, and model cards you can inspect.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/OmkarAla/nexvia/main/showcase/assets/fraud-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#07191b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Omkar Ala, home">
+      <span class="brand-mark" aria-hidden="true">OA</span>
+      <span class="brand-name">Omkar Ala</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#fraud">Fraud</a>
+      <a href="#imaging">Imaging</a>
+      <a href="#evidence">Evidence</a>
+      <a href="https://github.com/OmkarAla/nexvia" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="kicker">Project-based internship portfolio</p>
+        <h1>Two ML systems,<br>built to be inspected.</h1>
+        <p class="lede">A real-time fraud platform and a medical imaging review system. Real datasets, explicit limits, and enough tests to make the claims checkable.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/OmkarAla/nexvia" target="_blank" rel="noreferrer">Open the repository</a>
+          <a class="button button-quiet" href="#evidence">Read the evidence</a>
+        </div>
+        <p class="hero-note">Fraud Platform and Imaging Platform. Built during a project-based internship.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Screenshots from the running demos">
+        <figure class="art-main">
+          <a href="assets/fraud-dashboard.png" target="_blank" rel="noreferrer">
+            <img src="assets/fraud-dashboard.png" alt="Fraud Review dashboard showing an IEEE-CIS case queue with alerts and scores." width="1600" height="950">
+          </a>
+          <figcaption>Fraud Review · real IEEE-CIS overlay</figcaption>
+        </figure>
+        <figure class="art-float">
+          <a href="assets/imaging-cr-overlay.png" target="_blank" rel="noreferrer">
+            <img src="assets/imaging-cr-overlay.png" alt="Imaging Review viewer showing a held-out NIH chest X-ray with a Grad-CAM overlay." width="1585" height="1368">
+          </a>
+          <figcaption>Imaging Review · held-out NIH study</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Evidence at a glance">
+      <div class="proof-item">
+        <span class="proof-value">84</span>
+        <span class="proof-label">fraud backend tests, including three against real Kafka and Postgres</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-value">38</span>
+        <span class="proof-label">imaging backend tests for DICOM, worker, API, audit, and models</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-value">14</span>
+        <span class="proof-label">frontend tests across both review dashboards</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-value">2</span>
+        <span class="proof-label">GitHub Actions pipelines, green on every push to main</span>
+      </div>
+    </section>
+
+    <section class="project" id="fraud">
+      <div class="project-intro">
+        <p class="project-kicker">Fraud Platform</p>
+        <h2>Real-time scoring, with the seams visible.</h2>
+        <p>A Kafka stream is scored by XGBoost and a GraphSAGE card model, saved to Postgres, and surfaced in an analyst review queue. Feast keeps training and serving features aligned. Evidently flags drift and opens a human-gated retraining request; every decision appends to a hash-chained audit log.</p>
+      </div>
+
+      <div class="project-body">
+        <div class="project-copy">
+          <ul class="feature-list">
+            <li>At-least-once Kafka delivery with idempotent writes keyed by transaction ID.</li>
+            <li>One shared scoring path for the API and the consumer, with TreeSHAP explanations.</li>
+            <li>Drift reports, retraining requests, and an analyst dashboard in one review loop.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table class="metric-table">
+              <caption>Demo split</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">PR-AUC</th>
+                  <th scope="col">ROC-AUC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">XGBoost</th>
+                  <td>0.740</td>
+                  <td>0.877</td>
+                </tr>
+                <tr>
+                  <th scope="row">GraphSAGE</th>
+                  <td>0.805</td>
+                  <td>0.894</td>
+                </tr>
+                <tr>
+                  <th scope="row">Blended</th>
+                  <td>0.839</td>
+                  <td>0.893</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Demo split above is synthetic. Real IEEE-CIS overlay: 30,000 rows, 386 features; PR-AUC 0.455 and ROC-AUC 0.855 with the XGBoost model (the GraphSAGE blend is exercised in the synthetic demo only).</p>
+
+          <div class="link-row">
+            <a href="https://github.com/OmkarAla/nexvia/blob/main/AIML-01/README.md" target="_blank" rel="noreferrer">Fraud README</a>
+            <a href="https://github.com/OmkarAla/nexvia/blob/main/AIML-01/docs/model-card.md" target="_blank" rel="noreferrer">Model card</a>
+            <a href="https://github.com/OmkarAla/nexvia/tree/main/AIML-01" target="_blank" rel="noreferrer">Source</a>
+          </div>
+        </div>
+
+        <div class="shot-cluster">
+          <figure class="shot shot-large">
+            <a href="assets/fraud-case-detail.png" target="_blank" rel="noreferrer">
+              <img src="assets/fraud-case-detail.png" alt="Fraud case detail showing an alert score of 93.3 percent and TreeSHAP feature contributions." width="1600" height="950" loading="lazy">
+            </a>
+            <figcaption>Case detail · TreeSHAP contributions for a real IEEE-CIS transaction</figcaption>
+          </figure>
+          <figure class="shot shot-small">
+            <a href="assets/fraud-model-health.png" target="_blank" rel="noreferrer">
+              <img src="assets/fraud-model-health.png" alt="Model health view showing Evidently drift scores and one open retraining request." width="1600" height="950" loading="lazy">
+            </a>
+            <figcaption>Model health · drift and a human-gated retraining request</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="project project-alt" id="imaging">
+      <div class="project-intro">
+        <p class="project-kicker">Imaging Platform</p>
+        <h2>A DICOM review loop, on real chest X-rays.</h2>
+        <p>Orthanc receives de-identified DICOM studies. A worker fetches them over DICOMweb, runs DenseNet-121 for 14 findings, writes Grad-CAM overlays, and stores the case for review. Approve or reject decisions append to a hash-chained audit log.</p>
+      </div>
+
+      <div class="project-body">
+        <div class="project-copy">
+          <ul class="feature-list">
+            <li>Six held-out NIH ChestX-ray14 test studies, de-identified and CC0-1.0.</li>
+            <li>DenseNet-121 mean AUROC 0.775; MSD spleen 3D U-Net Dice 0.922.</li>
+            <li>Cornerstone3D viewer with a rendered-slice fallback for constrained environments.</li>
+          </ul>
+
+          <div class="facts">
+            <div class="fact">
+              <span class="fact-value">0.775</span>
+              <span class="fact-label">mean AUROC on the NIH sample test split</span>
+            </div>
+            <div class="fact">
+              <span class="fact-value">0.922</span>
+              <span class="fact-label">MSD Task 09 spleen Dice, 3D U-Net</span>
+            </div>
+            <div class="fact">
+              <span class="fact-value">6</span>
+              <span class="fact-label">real studies in the live demo</span>
+            </div>
+          </div>
+
+          <div class="link-row">
+            <a href="https://github.com/OmkarAla/nexvia/blob/main/AIML-02/README.md" target="_blank" rel="noreferrer">Imaging README</a>
+            <a href="https://github.com/OmkarAla/nexvia/blob/main/AIML-02/docs/model-card.md" target="_blank" rel="noreferrer">Model card</a>
+            <a href="https://github.com/OmkarAla/nexvia/tree/main/AIML-02" target="_blank" rel="noreferrer">Source</a>
+          </div>
+        </div>
+
+        <div class="shot-cluster">
+          <figure class="shot shot-large">
+            <a href="assets/imaging-cr-overlay.png" target="_blank" rel="noreferrer">
+              <img src="assets/imaging-cr-overlay.png" alt="Imaging Review showing a held-out NIH chest X-ray with the Grad-CAM heatmap enabled." width="1585" height="1368" loading="lazy">
+            </a>
+            <figcaption>Imaging Review · held-out NIH study with Grad-CAM</figcaption>
+          </figure>
+          <figure class="shot shot-small">
+            <a href="assets/imaging-cr-clean.png" target="_blank" rel="noreferrer">
+              <img src="assets/imaging-cr-clean.png" alt="Imaging Review showing the same chest X-ray without the Grad-CAM heatmap and ranked findings below." width="1585" height="1368" loading="lazy">
+            </a>
+            <figcaption>Imaging Review · clean study view and ranked findings</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence" id="evidence">
+      <div class="evidence-head">
+        <p class="project-kicker">Evidence</p>
+        <h2>Every headline is backed by a run.</h2>
+      </div>
+
+      <div class="evidence-grid">
+        <div class="evidence-copy">
+          <ul class="evidence-list">
+            <li><strong>Tests.</strong> 84 fraud backend tests (including 3 integration), 38 imaging backend tests, and 14 frontend tests.</li>
+            <li><strong>CI.</strong> <a href="https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml" target="_blank" rel="noreferrer">Fraud CI</a> and <a href="https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml" target="_blank" rel="noreferrer">Imaging CI</a> run on every push; the fraud integration suite runs on dispatch and nightly.</li>
+            <li><strong>Docs.</strong> <a href="https://github.com/OmkarAla/nexvia/blob/main/docs/decisions.md" target="_blank" rel="noreferrer">Architecture decisions</a>, <a href="https://github.com/OmkarAla/nexvia/blob/main/docs/deliverables.md" target="_blank" rel="noreferrer">deliverables and evidence</a>, model cards, and limitation notes.</li>
+            <li><strong>Real data.</strong> NIH ChestX-ray14, MSD Task 09, and IEEE-CIS were used for training and evaluation. The IEEE data and full datasets are not redistributed.</li>
+          </ul>
+
+          <div class="limits">
+            <h3>Honest limits</h3>
+            <p>The fraud stack defaults to a 5,000-row synthetic demo; the IEEE-CIS overlay needs local Kaggle data. The real IEEE model uses a 30k-row sample. Scores are not calibrated. The 3D U-Net is MSD-only and CT segmentation is not part of the CR-only live demo. Both systems are education and research projects, not production or clinical tools.</p>
+          </div>
+        </div>
+
+        <div class="run-panel">
+          <h3>Run the stacks</h3>
+          <pre><code>cd AIML-01
+docker compose up --build
+
+cd ../AIML-02
+docker compose up --build</code></pre>
+          <p>Fraud reviews at <code>localhost:5173</code>; imaging reviews at <code>localhost:5174</code>. Tests:</p>
+          <pre><code>cd AIML-01 && python -m pytest -m "not integration" -q
+cd AIML-02 && python -m pytest -q
+cd AIML-01/dashboard && npm test
+cd AIML-02/dashboard && npm test</code></pre>
+          <p class="run-links"><a href="https://github.com/OmkarAla/nexvia/blob/main/docs/deploy.md" target="_blank" rel="noreferrer">Deployment guide</a> <a href="https://github.com/OmkarAla/nexvia#readme" target="_blank" rel="noreferrer">Repository README</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-line">Omkar Ala · AI/ML portfolio</p>
+      <p class="footer-note">Education and research projects. Not a medical device or a production fraud engine.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/OmkarAla/nexvia" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/OmkarAla/nexvia/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT license</a>
+    </div>
+  </footer>
+</body>
+</html>

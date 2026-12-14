@@ -22,6 +22,9 @@ mlruns/
 # Local-only study notes
 tech-explain.md
 
+# Secrets / local keys
+*.key
+
 # OS
 .DS_Store
 Thumbs.db
