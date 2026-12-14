@@ -15,7 +15,53 @@ ARM VM, or a cheap x86 VPS if Oracle capacity is unavailable.
 - Vercel/Render are still fine for a **static showcase page** (screenshots, metrics, repo
   links). They are not suitable for the actual running stacks.
 
-## Oracle Cloud Always Free
+## No credit card: run on your PC + Tailscale Funnel
+
+Tailscale Funnel is free on the Personal plan and needs no credit card. It gives stable
+HTTPS URLs on `*.ts.net` while your PC, Docker, and Tailscale are running. Funnel only
+allows three public ports (**443, 8443, 10000**), so use Caddy to put each project's
+dashboard + API + Orthanc behind one port.
+
+```bash
+# from the repo root, with both stacks already running
+docker run -d --name nexvia-caddy --restart unless-stopped \
+  -p 8443:8443 -p 8444:8444 \
+  -v "${PWD}/deploy/Caddyfile.funnel:/etc/caddy/Caddyfile:ro" \
+  caddy:2
+```
+
+Rebuild the dashboards so they call the same-origin `/api` paths (and `/orthanc` for
+imaging):
+
+```bash
+cd AIML-01
+PUBLIC_FRAUD_API_URL=/api docker compose up -d --build dashboard
+
+cd ../AIML-02
+PUBLIC_IMAGING_API_URL=/api PUBLIC_ORTHANC_URL=/orthanc docker compose up -d --build dashboard
+```
+
+Install Tailscale and expose the two Caddy ports:
+
+```powershell
+winget install -e --id Tailscale.Tailscale
+tailscale up
+tailscale funnel --bg --https=443 http://localhost:8443
+tailscale funnel --bg --https=8443 http://localhost:8444
+tailscale funnel status
+```
+
+The status output gives your public URLs:
+
+- **Fraud:** `https://<machine>.<tailnet>.ts.net`
+- **Imaging:** `https://<machine>.<tailnet>.ts.net:8443`
+
+Tailscale may open a browser to enable HTTPS certificates/Funnel for the tailnet; follow
+that prompt. The free plan is for non-commercial use and has unspecified bandwidth limits.
+The links stay live only while the PC, Docker Desktop, the stacks, Caddy, and Tailscale are
+running. Shut down or sleep the PC and the links stop.
+
+## Oracle Cloud Always Free (requires a credit/debit card)
 
 Oracle's Always Free Ampere A1 allowance is **2 OCPU / 12 GB RAM** and **200 GB** of block
 storage as of late 2026 (older guides say 4 OCPU / 24 GB; that changed in June 2026). A

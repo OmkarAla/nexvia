@@ -1,0 +1,33 @@
+# Caddy routes for the no-card Tailscale Funnel option.
+# Run from the repo root on the machine hosting the stacks:
+#   docker run -d --name nexvia-caddy --restart unless-stopped \
+#     -p 8443:8443 -p 8444:8444 \
+#     -v "${PWD}/deploy/Caddyfile.funnel:/etc/caddy/Caddyfile:ro" \
+#     caddy:2
+#
+# 8443: fraud dashboard + fraud API under /api
+# 8444: imaging dashboard + imaging API under /api + Orthanc under /orthanc
+# Tailscale Funnel then exposes:
+#   443  -> localhost:8443  (fraud)
+#   8443 -> localhost:8444  (imaging)
+
+:8443 {
+    route {
+        handle_path /api/* {
+            reverse_proxy host.docker.internal:8000
+        }
+        reverse_proxy host.docker.internal:5173
+    }
+}
+
+:8444 {
+    route {
+        handle_path /api/* {
+            reverse_proxy host.docker.internal:8001
+        }
+        handle_path /orthanc/* {
+            reverse_proxy host.docker.internal:8042
+        }
+        reverse_proxy host.docker.internal:5174
+    }
+}
