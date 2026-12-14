@@ -31,7 +31,10 @@ Thumbs.db
 dvc-storage/
 
 # Local scratch
+docs/superpowers/
 NEXT_SESSION.md
+recordings/
+presentations/recordings/
 AIML-02/.tmp-*/
 AIML-02/*artifacts*.zip
 

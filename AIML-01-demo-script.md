@@ -5,17 +5,18 @@
 **Target length:** 6–7 minutes
 **Format:** 1080p, 30 fps, narrated. Do not show terminals, `.env`, or tokens.
 
-The stack is already running: 32 open alerts, one drift report at 46.2%, one retraining request.
+The stack is already running: a populated case queue (the view caps at 100 shown), one drift report at 46.2%, and one open retraining request.
 
 ---
 
 ## Pre-flight (before you hit record)
 
-1. Open two browser tabs:
+1. Open a clean incognito window with only two tabs:
    - `http://localhost:5173`
    - `http://localhost:8000/audit`
-2. Refresh the dashboard. Confirm the queue says **32 shown**.
-3. Hide bookmarks (`Ctrl+Shift+B`), zoom 100%, close other apps.
+   No bookmarks bar, no personal tabs.
+2. Refresh the dashboard. Confirm the queue is populated (the view caps at **100 shown**).
+3. Zoom 100%, close other apps. In OBS, capture the browser window (Window Capture), not the whole desktop.
 4. Test 10 seconds of audio, then start the real take.
 
 ---
@@ -38,7 +39,7 @@ The stack is already running: 32 open alerts, one drift report at 46.2%, one ret
 
 **Say:**
 
-> "The producer replays at two transactions per second. Anything scoring above 0.5 opens a case. Right now there are 32 open alerts, sorted by score."
+> "The producer replays at two transactions per second. Anything scoring above 0.5 opens a case. The queue is sorted by score and caps at 100 rows."
 
 > "The transaction ID is the idempotency key: Kafka delivers at least once, but a replay upserts the same row instead of creating a duplicate alert."
 
@@ -58,7 +59,7 @@ The stack is already running: 32 open alerts, one drift report at 46.2%, one ret
 
 ## 1:55–3:15 — Case detail and SHAP
 
-**Do:** click **Case queue**, then the top alert (`txn-002994`, about 97.9%).
+**Do:** click **Case queue**, then a high-score alert (for example `txn-002994`, about 97.9%).
 
 **Say:**
 
@@ -116,7 +117,7 @@ Reason to type:
 
 > "Results: PR-AUC 0.740 for XGBoost, 0.805 for the graph model, and 0.839 blended. Latency is p50 about 19 ms and p99 about 26 ms on CPU at the demo rate."
 
-> "Limitations are documented: synthetic data, a single Kafka broker, Feast serving is parity-tested but the API still uses the in-process feature path, and the audit chain is not externally anchored. The point of the project is the seams — idempotency, point-in-time features, drift, and audit — not a production claim."
+> "Limitations are documented: synthetic data, a single Kafka broker, Feast serving is transaction-keyed with an in-process fallback for unknown events, and the audit chain is not externally anchored. The point of the project is the seams — idempotency, point-in-time features, drift, and audit — not a production claim."
 
 ---
 

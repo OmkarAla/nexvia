@@ -16,18 +16,23 @@ def _client(handler) -> OrthancClient:
 
 def test_stable_studies_parses_changes():
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.url.path == "/changes"
-        assert request.url.params["type"] == "stable-studies"
-        return httpx.Response(
-            200,
-            json={
-                "Changes": [
-                    {"ID": "1.2.3", "Seq": 4, "ChangeType": "StableStudy"},
-                    {"ID": "1.2.4", "Seq": 5, "ChangeType": "StableStudy"},
-                ],
-                "Last": 5,
-            },
-        )
+        if request.url.path == "/changes":
+            assert request.url.params["type"] == "StableStudy"
+            return httpx.Response(
+                200,
+                json={
+                    "Changes": [
+                        {"ID": "orthanc-1", "Seq": 4, "ChangeType": "StableStudy"},
+                        {"ID": "orthanc-2", "Seq": 5, "ChangeType": "StableStudy"},
+                    ],
+                    "Last": 5,
+                },
+            )
+        if request.url.path == "/studies/orthanc-1":
+            return httpx.Response(200, json={"MainDicomTags": {"StudyInstanceUID": "1.2.3"}})
+        if request.url.path == "/studies/orthanc-2":
+            return httpx.Response(200, json={"MainDicomTags": {"StudyInstanceUID": "1.2.4"}})
+        raise AssertionError(f"unexpected path {request.url.path}")
 
     studies, last = _client(handler).stable_studies(since=0)
     assert studies == ["1.2.3", "1.2.4"]

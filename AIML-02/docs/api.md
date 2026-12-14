@@ -1,6 +1,6 @@
 # AIML-02 — API
 
-Base URL `http://localhost:8000`. Interactive docs at `/docs`.
+Base URL `http://localhost:8001`. Interactive docs at `/docs`.
 
 ## GET /health
 

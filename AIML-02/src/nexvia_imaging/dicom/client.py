@@ -28,13 +28,19 @@ class OrthancClient:
         return response
 
     def stable_studies(self, since: int) -> tuple[list[str], int]:
-        response = self._get("/changes", params={"type": "stable-studies", "since": str(since)})
+        # Orthanc >= 26 uses the extended change type name "StableStudy";
+        # the old "stable-studies" value is rejected with HTTP 400. Changes
+        # carry Orthanc resource IDs, while DICOMweb needs StudyInstanceUID.
+        response = self._get("/changes", params={"type": "StableStudy", "since": str(since)})
         payload = response.json()
-        studies = [
-            change["ID"]
-            for change in payload.get("Changes", [])
-            if change.get("ChangeType") == "StableStudy" or "ID" in change
-        ]
+        studies: list[str] = []
+        for change in payload.get("Changes", []):
+            if change.get("ChangeType") != "StableStudy":
+                continue
+            resource = self._get(f"/studies/{change['ID']}").json()
+            uid = resource.get("MainDicomTags", {}).get("StudyInstanceUID")
+            if uid:
+                studies.append(uid)
         return sorted(set(studies)), int(payload.get("Last", since))
 
     def study_series(self, study_uid: str) -> list[dict]:

@@ -1,4 +1,5 @@
-FROM node:24-alpine AS build
+# Debian slim, not Alpine: Rollup's native musl parser rejects react-dom/client.js
+FROM node:24-slim AS build
 WORKDIR /app
 ARG VITE_API_URL=http://localhost:8000
 ENV VITE_API_URL=$VITE_API_URL

@@ -2,7 +2,7 @@
 
 [![Imaging CI](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml)
 
-AI-assisted medical imaging review. Submission folder: `AIML-02` (imaging brief, course project 1).
+AI-assisted medical imaging review. Project-based internship deliverable (medical imaging vertical).
 
 > **Education and research only. Not a medical device. Do not use for clinical decisions.**
 
@@ -38,7 +38,7 @@ docker compose up --build
 ```
 
 - Viewer: <http://localhost:5174>
-- API docs: <http://localhost:8000/docs>
+- API docs: <http://localhost:8001/docs>
 - Orthanc: <http://localhost:8042>
 
 The `seed` service uploads the committed synthetic studies; the worker analyzes them; the viewer lists them within a few seconds.

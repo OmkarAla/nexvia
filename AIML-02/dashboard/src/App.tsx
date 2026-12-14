@@ -33,7 +33,7 @@ export default function App() {
   }, [status]);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/health`)
+    fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8001"}/health`)
       .then((response) => response.json())
       .then((body: { model_version: string }) => setModelVersion(body.model_version))
       .catch(() => setModelVersion("API offline"));

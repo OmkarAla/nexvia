@@ -3,12 +3,12 @@
 [![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
 [![Imaging CI](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml)
 
-Single submission repository containing both allotted projects. Each project lives in its own folder with its own README, tests, and deliverables.
+Two end-to-end machine learning systems built during a project-based internship: real-time fraud detection and AI-assisted medical imaging. Each project lives in its own folder with its own README, tests, and deliverables.
 
-| Folder | Brief | Course project | Project | Status |
-|---|---|---|---|---|
-| [`AIML-01/`](AIML-01/) | AIML-01 | Project 2 | Nexvia Fraud - real-time fraud detection | **Built** |
-| [`AIML-02/`](AIML-02/) | AIML-02 | Project 1 | Nexvia Imaging - medical imaging | **Built** |
+| Folder | Domain | Project | Status |
+|---|---|---|---|
+| [`AIML-01/`](AIML-01/) | Fraud detection | Nexvia Fraud - real-time transaction scoring and case review | **Built** |
+| [`AIML-02/`](AIML-02/) | Medical imaging | Nexvia Imaging - DICOM review with AI findings and audit | **Built** |
 
 > Both are education projects. The fraud system runs on synthetic data; the imaging system uses public research datasets with an explicit "not for clinical use" notice.
 
@@ -25,8 +25,8 @@ Single submission repository containing both allotted projects. Each project liv
 │   ├── k8s/               # Kustomize manifests
 │   └── docs/              # architecture, API, model card, limitations
 ├── AIML-02/               # project 1: imaging (complete)
-├── docs/superpowers/      # design spec and implementation plans
-├── .github/workflows/     # CI for the whole repository
+├── docs/                  # decisions, deliverables, data setup, runbooks
+├── .github/workflows/     # CI for both projects
 └── README.md
 ```
 
@@ -97,8 +97,8 @@ CI runs both Python and dashboard suites on every push; the fraud integration su
 
 ## Documentation
 
-- Design and decisions: [`docs/superpowers/specs/2026-11-11-two-ml-platforms-design.md`](docs/superpowers/specs/2026-11-11-two-ml-platforms-design.md)
-- Implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/)
+- Architecture decisions: [`docs/decisions.md`](docs/decisions.md)
+- Deliverables and evidence: [`docs/deliverables.md`](docs/deliverables.md)
 - Fraud architecture: [`AIML-01/docs/architecture.md`](AIML-01/docs/architecture.md)
 - Fraud API: [`AIML-01/docs/api.md`](AIML-01/docs/api.md)
 - Model card: [`AIML-01/docs/model-card.md`](AIML-01/docs/model-card.md)
@@ -106,9 +106,10 @@ CI runs both Python and dashboard suites on every push; the fraud integration su
 - Kubernetes: [`AIML-01/docs/kubernetes.md`](AIML-01/docs/kubernetes.md)
 - Data and Kaggle setup: [`docs/data-setup.md`](docs/data-setup.md)
 
-## Submission note
+## Repository history
 
-The original design proposed two standalone repositories. The evaluation allows a single GitHub URL and asks for subfolders per project, so the projects are consolidated here. The fraud project's full commit history was imported with `git subtree`, so its development history remains inspectable.
+The fraud project's commit history was imported with `git subtree`, so its development
+history remains inspectable alongside the imaging project.
 
 ## Data and ethics
 
@@ -121,9 +122,9 @@ No Kaggle or medical data is redistributed. Demo fraud data is generated determi
 - No secrets committed; `.env.example` documents every variable.
 - CI at the repository root; each project owns its tests.
 
-## Submission checklist
+## Deliverables
 
-See [`SUBMISSION.md`](SUBMISSION.md) for the requirement matrix, metrics, screenshots, and known gaps.
+See [`docs/deliverables.md`](docs/deliverables.md) for delivered scope, metrics, screenshots, and known gaps.
 
 ## Presentations
 

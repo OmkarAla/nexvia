@@ -1,6 +1,6 @@
 # AIML-01 - Nexvia Fraud
 
-Real-time transaction fraud scoring. Submission folder: `AIML-01` (fraud brief, course project 2).
+Real-time transaction fraud scoring. Project-based internship deliverable (fraud detection vertical).
 
 [![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
 

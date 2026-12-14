@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: nexvia
       POSTGRES_DB: nexvia
     ports:
-      - "5432:5432"
+      # 5433 on the host so the fraud stack can keep 5432
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U nexvia -d nexvia"]
       interval: 3s
@@ -30,7 +31,7 @@ services:
     volumes:
       - orthanc-data:/var/lib/orthanc/db
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8042/system"]
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8042/system', timeout=3)\""]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -55,7 +56,7 @@ services:
     command: uvicorn nexvia_imaging.api.app:app --host 0.0.0.0 --port 8000
     environment: *imaging_env
     ports:
-      - "8000:8000"
+      - "8001:8000"
     volumes:
       - overlays-data:/app/data/overlays
     depends_on:
@@ -91,7 +92,7 @@ services:
     build:
       context: ./dashboard
       args:
-        VITE_API_URL: http://localhost:8000
+        VITE_API_URL: http://localhost:8001
         VITE_ORTHANC_URL: http://localhost:8042
     ports:
       - "5174:80"

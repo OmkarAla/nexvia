@@ -67,5 +67,5 @@ If you make a mistake, stop, `Ctrl+C` both terminals, delete `data\dev.db`, and 
 ## 6. Publish
 
 - Upload to Google Drive or YouTube **unlisted**; do not commit the MP4.
-- Add the link to `AIML-01/README.md` and `SUBMISSION.md`.
+- Add the link to `AIML-01/README.md` and `docs/deliverables.md`.
 - Suggested filename: `AIML-01-fraud-demo.mp4`.

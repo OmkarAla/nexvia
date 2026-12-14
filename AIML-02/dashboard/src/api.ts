@@ -1,6 +1,6 @@
 import type { DecisionResult, Study } from "./types";
 
-export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8001";
 export const ORTHANC_URL = import.meta.env.VITE_ORTHANC_URL ?? "http://localhost:8042";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
