@@ -32,7 +32,7 @@ A replayed Kafka stream, an XGBoost scorer with a GraphSAGE blend and TreeSHAP e
 
 ![Live feed](docs/screenshots/fraud-live-feed.png)
 
-![Kubernetes dashboard](docs/screenshots/k8s-dashboard.png)
+![Fraud review dashboard](docs/screenshots/fraud-dashboard.png)
 
 ## Architecture
 

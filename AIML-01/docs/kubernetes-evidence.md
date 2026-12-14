@@ -49,7 +49,7 @@ redis       ClusterIP   10.96.161.189   <none>        6379/TCP            37m
 
 ## Dashboard
 
-Screenshot: `docs/screenshots/k8s-dashboard.png` (100 open alerts, model demo-002-feast).
+Dashboard screenshot: `docs/screenshots/fraud-dashboard.png` (100 open alerts, model demo-002-feast).
 
 ## Notes
 
