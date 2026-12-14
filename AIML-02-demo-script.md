@@ -2,25 +2,31 @@
 
 **URL:** http://localhost:5174
 **API:** http://localhost:8001 (for the `/audit` tab)
-**Target length:** 5–6 minutes
+**Target length:** 5–6 minutes for the full walkthrough; about 3 minutes for the short take
 **Format:** 1080p, 30 fps, narrated. Do not show terminals or tokens.
 
-The stack is already running: 6 real NIH ChestX-ray14 studies, all analyzed.
+The stack is already running with **6 real NIH ChestX-ray14 studies**, all analyzed, and an empty audit log. **Grad-CAM is ON by default** when you open a study.
 
 ---
 
 ## Pre-flight (before you hit record)
 
-1. Open two browser tabs:
+1. **Do not re-seed or reset the stack before recording.** All 6 studies are already analyzed and ready.
+2. Open two browser tabs:
    - `http://localhost:5174`
    - `http://localhost:8001/audit`
-2. Refresh the dashboard. Confirm the study list shows **6 studies**.
-3. Hide bookmarks, 100% zoom, close other apps.
-4. Test audio, then start the take.
+3. Refresh the dashboard and confirm:
+   - header shows model **`colab-nih-sample-001`**;
+   - the education/research banner is visible;
+   - the study list shows **6 studies**, all **ANALYZED**.
+4. Hide bookmarks, 100% zoom, close other apps.
+5. Test audio, then start the take.
 
 ---
 
-## 0:00–0:35 — Opening
+## Full walkthrough (5–6 minutes)
+
+### 0:00–0:35 — Opening
 
 **On screen:** header, education banner, study list.
 
@@ -32,7 +38,7 @@ The stack is already running: 6 real NIH ChestX-ray14 studies, all analyzed.
 
 ---
 
-## 0:35–1:05 — Study list
+### 0:35–1:05 — Study list
 
 **Do:** point at the list.
 
@@ -42,13 +48,13 @@ The stack is already running: 6 real NIH ChestX-ray14 studies, all analyzed.
 
 ---
 
-## 1:05–2:15 — Open a CR study and inspect findings
+### 1:05–2:15 — Open a CR study and inspect findings
 
-**Do:** open **NIH ChestX-ray14 - Effusion + Infiltration** (the first study).
+**Do:** click **NIH ChestX-ray14 - Effusion + Infiltration** (the first study).
 
 **Say:**
 
-> "The viewer loads the DICOM pixels from Orthanc, and the AI panel returns 14 ranked findings. Here Infiltration leads at about 8.7%, followed by Nodule at about 3.7%."
+> "The viewer loads the DICOM pixels from Orthanc — the heatmap is already on by default, and we'll come back to it. The AI panel returns 14 ranked findings. Here Infiltration leads at about 8.7%, followed by Nodule at about 3.7%."
 
 > "The model is DenseNet-121 fine-tuned on the official NIH ChestX-ray14 sample — 5,606 images with a patient-level split, mean AUROC 0.775 on the held-out patients."
 
@@ -56,43 +62,43 @@ The stack is already running: 6 real NIH ChestX-ray14 studies, all analyzed.
 
 ---
 
-## 2:15–2:45 — Grad-CAM
+### 2:15–2:45 — Grad-CAM
 
-**Do:** click **Grad-CAM**.
+**Do:** point at the heatmap (it is already on).
 
 **Say:**
 
-> "This heatmap is Grad-CAM on the final convolutional feature map for the top finding. It shows where the model looked — model attention, not clinical evidence. The limitations page says exactly that."
+> "This heatmap is Grad-CAM on the final convolutional feature map for the top finding. The Finding selector switches between the heatmaps for the top two findings. It shows where the model looked — model attention, not clinical evidence. The limitations page says exactly that."
 
-**Do:** click **Grad-CAM** again to turn it off (optional).
+**Do:** click **Grad-CAM** once to hide the overlay and show the clean X-ray, then click it again to turn it back on (optional).
 
 ---
 
-## 2:45–3:30 — Decision
+### 2:45–3:30 — Decision
 
-**Do:** type a comment, then **Approve**.
+**Do:** type a comment, then click **Approve**.
 
 Comment to type:
 
-> `no acute cardiopulmonary finding — held-out NIH sample review`
+> `low-confidence findings; no acute cardiopulmonary finding — held-out NIH sample review`
 
 **Say:**
 
-> "I'll approve with a comment. The status changes to reviewed and an audit hash appears. A second decision on the same study returns 409 — the transition is a conditional update, not a silent overwrite."
+> "I'll approve with a comment. The status changes to reviewed, the form is replaced by the review record, and an audit hash appears. A second decision on the same study returns 409 — the transition is a conditional update, not a silent overwrite."
 
 ---
 
-## 3:30–3:55 — Audit
+### 3:30–3:55 — Audit
 
 **Do:** switch to the `/audit` tab.
 
 **Say:**
 
-> "The audit endpoint returns the chain and `valid: true`. Each row hashes the previous hash plus the canonical payload, and a singleton head row stores the tail. Deleting a row breaks verification unless both tables are rewritten."
+> "The audit endpoint returns the chain and `valid: true`. The entry's payload shows the review decision, the comment, and the reviewer `demo-radiologist`. Each row hashes the previous hash plus the canonical payload, and a singleton head row stores the tail. Deleting a row breaks verification unless both tables are rewritten."
 
 ---
 
-## 3:55–4:40 — 3D U-Net evidence (not in the CR-only live demo)
+### 3:55–4:40 — 3D U-Net evidence (not in the CR-only live demo)
 
 **Say:**
 
@@ -100,7 +106,7 @@ Comment to type:
 
 ---
 
-## 4:40–5:35 — Engineering and evidence
+### 4:40–5:35 — Engineering and evidence
 
 **Say:**
 
@@ -110,7 +116,7 @@ Comment to type:
 
 ---
 
-## 5:35–6:05 — Close and limits
+### 5:35–6:05 — Close and limits
 
 **Say:**
 
@@ -120,11 +126,24 @@ Comment to type:
 
 ---
 
-## Click checklist
+## Short take (about 3 minutes)
 
-1. Study list (default)
-2. CR study "NIH ChestX-ray14 - Effusion + Infiltration"
-3. Grad-CAM on → off
+| Time | On screen | Do / say |
+|---|---|---|
+| 0:00–0:25 | Study list | What it is; 6 held-out NIH studies; education/research only banner. |
+| 0:25–1:10 | Open first CR study | DICOM from Orthanc; Infiltration 8.7%, Nodule 3.7%; DenseNet-121 mean AUROC 0.775. |
+| 1:10–1:40 | Viewer | Grad-CAM is on by default; model attention not clinical evidence; click to hide, click to restore. |
+| 1:40–2:20 | Review panel | Type comment → **Approve**; point at reviewed status + audit hash. |
+| 2:20–2:45 | `/audit` tab | `valid: true`; entry shows decision, comment, reviewer. |
+| 2:45–3:05 | `/audit` tab | One line on limits (sample subset, not a medical device) and close. |
+
+---
+
+## Click checklist (full walkthrough)
+
+1. Study list (default, 6 studies)
+2. CR study **"NIH ChestX-ray14 - Effusion + Infiltration"**
+3. Grad-CAM is on by default → click to hide (clean X-ray) → click again to restore (optional)
 4. Comment → Approve
 5. `/audit` tab
 6. End
@@ -133,9 +152,12 @@ Comment to type:
 
 - **List is empty:** refresh; if still empty, tell me — do not re-seed mid-recording.
 - **Viewer shows "No DICOM instances":** refresh once. The offline demo path should serve the rendered slice; if it persists, tell me.
+- **Grad-CAM is already on when you open a study:** expected. Clicking **Grad-CAM** turns it off, not on.
+- **First CR already approved (restarting a take):** pick another CR study (for example "NIH ChestX-ray14 - Edema") and read its displayed findings. Do not reset the database mid-recording.
 - **CT has no "Spleen mask" button:** expected. Do not hunt for it; use the caveat lines above.
 - **A page is stale:** `Ctrl+R`.
 - **You flub a section:** stop, delete the take, restart from the nearest section. If the CR is already approved, pick another CR study.
+
 ---
 
 ## 10-minute presentation (same recording)

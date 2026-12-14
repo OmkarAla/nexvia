@@ -130,6 +130,8 @@ CI runs both Python and dashboard suites on every push; the fraud integration su
 - Limitations: [`AIML-01/docs/limitations.md`](AIML-01/docs/limitations.md)
 - Kubernetes: [`AIML-01/docs/kubernetes.md`](AIML-01/docs/kubernetes.md)
 - Data and Kaggle setup: [`docs/data-setup.md`](docs/data-setup.md)
+- Demo recording scripts: [`AIML-01-demo-script.md`](AIML-01-demo-script.md), [`AIML-02-demo-script.md`](AIML-02-demo-script.md)
+- Recording runbooks: [`AIML-01/docs/recording-runbook.md`](AIML-01/docs/recording-runbook.md), [`AIML-02/docs/recording-runbook.md`](AIML-02/docs/recording-runbook.md)
 
 ## Repository history
 

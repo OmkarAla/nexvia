@@ -1,71 +1,98 @@
 # Fraud demo recording runbook
 
-Target: one 5–8 minute narrated screen recording of AIML-01. Do not commit the video; upload it and link it from the README.
+Target: one 5–6 minute narrated screen recording of AIML-01 (or the ~2½-minute short take in
+[`AIML-01-demo-script.md`](../../AIML-01-demo-script.md)). Do not commit the video; upload it
+unlisted and link it from the README.
 
-## 1. Reset and start the API (Terminal 1)
+## 1. What must be running
 
-```powershell
-cd AIML-01
-python -m pip install -e ".[dev,gnn]"
-Remove-Item data\dev.db -ErrorAction SilentlyContinue
-$env:DATABASE_URL = "sqlite:///./data/dev.db"
-python scripts/seed.py --limit 600
-$env:DRIFT_SHARE_THRESHOLD = "0.3"
-python scripts/drift_job.py --once
-python -m uvicorn fraud_platform.api.app:app --host 127.0.0.1 --port 8000
-```
+The recording state is the real IEEE-CIS overlay stack:
 
-Wait for `Application startup complete`. Then verify in another terminal:
+- API on `http://localhost:8000`, model `ieee-raw-001`
+- Dashboard on `http://localhost:5173`, built with `PUBLIC_FRAUD_API_URL=http://localhost:8000`
+- Kafka, Postgres, consumer, producer (replays at 2 tx/s), drift monitor, MLflow, seed
 
-```powershell
-curl http://127.0.0.1:8000/health
-curl "http://127.0.0.1:8000/alerts?status=open&min_score=0.5&limit=5"
-curl http://127.0.0.1:8000/drift/latest
-```
+Expected state for recording:
 
-You should see `model_version: demo-002-feast`, roughly 30 open alerts, and a drift report around 46%.
+- Case queue shows **100** open alerts (capped view), sorted by score
+- Top alert is **`ieee-3350298` at 97.6%**
+- One open retraining request
+- Latest drift report is just above 50% (about 53–56% depending on the minute)
 
-## 2. Start the dashboard (Terminal 2)
+If the stack is already running, skip to step 2. If it stopped (for example after a reboot),
+start it from PowerShell:
 
 ```powershell
-cd AIML-01\dashboard
-npm install
-npm run dev
+cd D:\nexvia\AIML-01
+$env:PUBLIC_FRAUD_API_URL = "http://localhost:8000"
+docker compose -f docker-compose.yml -f docker-compose.ieee.yml up -d
 ```
 
-Open <http://localhost:5173>. The queue should populate within ~3 seconds. If port 5173 is busy, use the port Vite prints.
+Wait about 30 seconds, then verify:
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.ieee.yml ps
+curl.exe -s http://localhost:8000/health
+# expect: {"status":"ok","model_version":"ieee-raw-001"}
+
+curl.exe -s "http://localhost:8000/alerts?status=open&min_score=0.5&limit=3"
+# expect: ieee-3350298 at 0.9763 first, then ieee-3379669 around 0.9737
+
+curl.exe -s http://localhost:8000/retraining-requests
+# expect: one request with status "open"
+```
+
+**Do not run `docker compose down -v` before recording.** The Docker volumes hold the current
+queue, drift reports, and retraining request. `down -v` wipes them, and it takes the producer
+hours to rebuild the queue to the same top alert. Restarting with `up -d` keeps the volumes.
+
+If the single retraining request was already approved during a rehearsal, wait up to one
+minute: the drift monitor runs every 60 seconds and raises a fresh open request while drift
+is still above threshold.
+
+## 2. Browser setup
+
+Open a clean incognito window with only two tabs:
+
+- `http://localhost:5173`
+- `http://localhost:8000/audit`
+
+Confirm the header reads `model ieee-raw-001`, the banner says "Demo system · IEEE-CIS sample
+· not a production fraud engine", and the queue header shows `100 shown`. Hide bookmarks
+(`Ctrl+Shift+B`), close personal tabs, and set zoom to 100%.
 
 ## 3. Recording setup
 
-- OBS Studio (recommended): Display Capture + microphone, 1920×1080, 30 fps, MP4.
+- OBS Studio (recommended): Window Capture of the browser + microphone, 1920×1080, 30 fps, MP4.
 - Or Windows Game Bar: `Win+Alt+R` (records the active window).
-- Close Slack/Discord, enable Focus Assist, hide browser bookmarks (`Ctrl+Shift+B`), 100% zoom.
-- Never show `.env`, the Kaggle token, or the terminal history.
+- Close Slack/Discord, enable Focus Assist, silence notifications.
+- Never show `.env`, tokens, or terminal history during the take.
 - Test 10 seconds, confirm audio, then start the real take.
 
-## 4. Shot list (~6–7 minutes)
+## 4. Shot list (5–6 minutes)
 
 | Time | On screen | Say / do |
 |---|---|---|
-| 0:00 | Dashboard header | What it is: real-time fraud scoring + analyst review. Real IEEE-CIS sample, not production. |
-| 0:30 | Case queue | 38+ alerts from the replayed IEEE-CIS stream; scores above threshold create cases. |
-| 1:00 | **Live feed** tab | Scored transactions arriving; scores come from the 386-feature XGBoost model (the synthetic mode has the blended GNN). |
-| 1:40 | **Case queue** | Filter min score; open the top alert (e.g. `ieee-3118593`). |
-| 2:10 | Case detail | Score, amount, card, prior cases, **mode: xgb_only**, 386 real IEEE features. |
-| 2:40 | SHAP bars | Explain positive contributions (e.g. C1, V201, V258) and that SHAP is XGBoost-only. |
-| 3:40 | Decision | Type a reason about the high-risk real transaction; click **Reject**. |
-| 4:10 | Status + audit | Status changes; audit hash appears. |
-| 4:30 | **Model health** | 56% drifted features, per-feature scores, one open retraining request. |
-| 5:20 | Request | Approve it; explain nothing retrains automatically — human gate. |
-| 5:50 | `/audit` tab | `valid: true`, chained entry with the decision payload. |
-| 6:20 | Close | Metrics: real PR-AUC 0.455 / ROC 0.855; synthetic blend 0.839; limitations next. |
+| 0:00 | Case queue | What it is: real-time fraud scoring + analyst review. Real IEEE-CIS sample, not production. |
+| 0:35 | Case queue | 100 shown, sorted by score, threshold 0.5, 2 tx/s replay, transaction ID idempotency. |
+| 1:15 | **Live feed** | Scored transactions arriving every few seconds; 386-feature XGBoost; synthetic mode has the blend. |
+| 1:55 | **Case queue** | Open the top alert `ieee-3350298` (97.6%, $38.58, card-16746, `xgb only`). |
+| 2:25 | SHAP bars | C1 +0.88, V201 +0.79, V258 +0.78, addr1 −0.45; SHAP is XGBoost-only. |
+| 3:15 | Decision | Type reason → **Reject**; audit hash appears. |
+| 3:55 | **Model health** | Drift just over half (53–56%), per-feature table, one open retraining request → **Approve**. |
+| 5:05 | `/audit` tab | `valid: true`, entry with decision, reason, analyst `demo-analyst`. |
+| 5:40 | `/audit` tab | Real PR-AUC 0.455 / ROC-AUC 0.855; synthetic blend 0.839; limits. |
 
 ## 5. Clean take
 
-If you make a mistake, stop, `Ctrl+C` both terminals, delete `data\dev.db`, and repeat from step 1.
+If you make a mistake, stop and restart from the nearest section. Do **not** wipe the database
+mid-recording. If you already rejected the top case, use the next high-score open alert and
+read its displayed score and SHAP bars. If you already approved the request, wait for the
+next drift tick to open a new one, or narrate the resolved request without clicking.
 
 ## 6. Publish
 
+- Save the raw file locally as `D:\nexvia\recordings\AIML-01-fraud-demo.mp4` (`recordings/` is gitignored).
 - Upload to Google Drive or YouTube **unlisted**; do not commit the MP4.
-- Add the link to `AIML-01/README.md` and `docs/deliverables.md`.
+- Send the link to be added to the README, deliverables, and showcase.
 - Suggested filename: `AIML-01-fraud-demo.mp4`.
