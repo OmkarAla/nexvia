@@ -1,6 +1,6 @@
 # Data setup
 
-Both projects use synthetic demo data by default. Real datasets are optional and must be fetched with your own Kaggle credentials. **No dataset is committed or redistributed.**
+Models are trained on public research datasets: **NIH ChestX-ray14** (5,606-image official sample), **MSD Task 09 Spleen**, and **IEEE-CIS** (30,000-row sample). The live demos use synthetic inputs so the repository runs offline without redistributing restricted or patient data. **No dataset is committed or redistributed.**
 
 ## Kaggle token
 

@@ -67,6 +67,7 @@ More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/s
 ## What is demonstrated
 
 - **Streaming correctness:** at-least-once Kafka delivery, idempotent writes, fail-fast consumer.
+- **Real-data training:** DenseNet-121 on NIH ChestX-ray14 (AUROC 0.775), 3D U-Net on MSD Spleen (Dice 0.922), and an XGBoost model on a 30k-row IEEE-CIS sample (PR-AUC 0.455); the offline demo inputs are synthetic.
 - **Point-in-time features:** strictly-before event semantics, tested for leakage.
 - **Imbalance-aware ML:** PR-AUC, precision/recall at a fixed FPR, precision@100, calibration caveats.
 - **Graph learning:** heterogeneous GraphSAGE with a pre-test-graph evaluation to avoid future edges.

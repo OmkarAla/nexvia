@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 
@@ -83,7 +85,10 @@ def test_download_instance_reads_dicom_bytes():
     payload = buffer.getvalue()
 
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.url.path == "/instances/5.5.5/file"
+        if request.url.path == "/tools/find":
+            assert json.loads(request.content)["Query"]["SOPInstanceUID"] == "5.5.5"
+            return httpx.Response(200, json=["orthanc-5"])
+        assert request.url.path == "/instances/orthanc-5/file"
         return httpx.Response(200, content=payload)
 
     loaded = _client(handler).download_instance("5.5.5")

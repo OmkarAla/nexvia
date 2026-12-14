@@ -60,7 +60,18 @@ class OrthancClient:
         return [item.get("00080018", {}).get("Value", [""])[0] for item in response.json()]
 
     def download_instance(self, sop_instance_uid: str) -> Dataset:
-        response = self._get(f"/instances/{sop_instance_uid}/file")
+        # DICOMweb returns DICOM SOP Instance UIDs, while Orthanc's
+        # /instances/{id}/file endpoint expects the Orthanc resource ID.
+        lookup = self._client.post(
+            f"{self.base_url}/tools/find",
+            json={"Level": "Instance", "Query": {"SOPInstanceUID": sop_instance_uid}},
+            auth=self._auth,
+        )
+        lookup.raise_for_status()
+        matches = lookup.json()
+        if not matches:
+            raise KeyError(f"instance not found: {sop_instance_uid}")
+        response = self._get(f"/instances/{matches[0]}/file")
         return pydicom.dcmread(BytesIO(response.content))
 
     def upload_instance(self, payload: bytes) -> bool:

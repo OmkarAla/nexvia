@@ -2,6 +2,8 @@
 
 Real-time transaction fraud scoring. Project-based internship deliverable (fraud detection vertical).
 
+The live demo runs on a committed synthetic 5,000-row dataset so the repository works offline. A separate XGBoost model is trained and evaluated on a 30,000-row sample of **IEEE-CIS** (run `ieee-raw-001`: PR-AUC 0.455, ROC-AUC 0.855); the IEEE data is not redistributed. See `artifacts/ieee/metrics.json` and `reports/ieee_eda.md`.
+
 [![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
 
 A replayed Kafka stream, an XGBoost scorer with a GraphSAGE blend and TreeSHAP explanations, a Feast feature store, and an analyst case-review dashboard.

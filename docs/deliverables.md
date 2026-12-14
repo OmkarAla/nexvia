@@ -61,6 +61,18 @@ Two end-to-end machine learning systems built during a project-based internship:
 | Screen recordings | Pending - scripts in each demo outline |
 | Public repo + history | This repository |
 
+## Datasets and models
+
+| Model | Training data | Result |
+|---|---|---|
+| DenseNet-121 (14 findings) | NIH ChestX-ray14 official sample, 5,606 images | Mean AUROC 0.775 |
+| 3D U-Net (spleen) | MSD Task 09 Spleen | Dice 0.922 |
+| XGBoost fraud (real-data) | IEEE-CIS, 30,000-row sample, 386 features | PR-AUC 0.455, ROC-AUC 0.855 |
+| XGBoost fraud (demo) | Committed synthetic demo data | PR-AUC 0.740 |
+
+The live demos use synthetic inputs (fraud transactions and DICOM studies) so the repository runs
+offline without redistributing Kaggle or patient data. No dataset is committed.
+
 ## Metrics
 
 Fraud (`demo-002-feast`, test window):

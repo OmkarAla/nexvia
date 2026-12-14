@@ -4,6 +4,8 @@
 
 AI-assisted medical imaging review. Project-based internship deliverable (medical imaging vertical).
 
+The classifier is trained on the **NIH ChestX-ray14** official sample (5,606 images, mean AUROC 0.775) and the 3D U-Net on **MSD Task 09 Spleen** (Dice 0.922). The committed demo studies are synthetic DICOM inputs so the repository runs offline without redistributing patient data.
+
 > **Education and research only. Not a medical device. Do not use for clinical decisions.**
 
 ## What works
