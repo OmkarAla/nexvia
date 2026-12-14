@@ -58,7 +58,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 | Tests | 84 backend (fraud, incl. 3 integration), 38 backend (imaging), 12 + 2 frontend |
 | Screenshots | Both projects |
 | Presentation decks | `presentations/AIML-01.pptx`, `presentations/AIML-02.pptx` |
-| Demo video | Fraud and imaging walkthroughs (linked from each README) |
+| Screen recordings | Pending - scripts in each demo outline |
 | Public repo + history | This repository |
 
 ## Metrics
