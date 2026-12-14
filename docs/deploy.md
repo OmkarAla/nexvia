@@ -81,6 +81,8 @@ your own name. You do **not** need to upgrade to Pay As You Go inside the free t
 1. Oracle Cloud → Compute → Instances → Create instance.
 2. Image: **Ubuntu 24.04**.
 3. Shape: **VM.Standard.A1.Flex**, 2 OCPU, 12 GB memory.
+   If your console only allows **1 OCPU / 6 GB**, take it; 1/6 works with the low-memory
+   steps below. If 2/12 is selectable and Always Free eligible, prefer it.
 4. Boot volume: within the 200 GB free allowance.
 5. Add your SSH public key and note the **public IPv4 address**.
 6. After boot, open the instance's subnet **Security List** and add ingress rules:
@@ -178,7 +180,36 @@ PUBLIC_FRAUD_API_URL=http://<PUBLIC_IP>:8000 \
 `down -v` clears the synthetic rows before seeding 2,000 real IEEE-CIS rows. The Kaggle
 data stays on your server and is never committed.
 
-### 6. Optional HTTPS with a domain (Caddy)
+### 6. Low-memory mode: 1 OCPU / 6 GB
+
+Both stacks together used about **5.5 GB** with MLflow running; MLflow alone was ~2.2 GB.
+On a 1 OCPU / 6 GB A1 instance:
+
+1. Add 4–6 GB swap (commands above).
+2. Build one stack at a time; first builds are slow on one vCPU.
+3. Start the fraud stack, then stop MLflow to free ~2.2 GB:
+   ```bash
+   cd ~/nexvia/AIML-01
+   docker compose stop mlflow
+   # optional: redis is not used by the demo
+   docker compose stop redis
+   ```
+   If you later run `docker compose up -d` for that project, stop MLflow again.
+4. Start imaging. Check memory:
+   ```bash
+   free -h
+   docker stats --no-stream --format '{{.Name}}\t{{.MemUsage}}'
+   ```
+5. If it is still tight, stop the fraud producer (`docker compose stop producer`) while
+   presenting — the seeded alerts remain, only the live feed stops. Or run one stack at a
+   time.
+6. If your tenancy allows a second Always Free 1/6 instance, splitting fraud and imaging
+   across two VMs gives each stack its own CPU/RAM.
+
+With 1 vCPU, image builds and the first Torch inference are slow; that is expected. Do not
+add paid shapes or block volumes.
+
+### 7. Optional HTTPS with a domain (Caddy)
 
 Point subdomains at the VM (for example `fraud.example.com`, `fraud-api.example.com`,
 `imaging.example.com`, `imaging-api.example.com`, `orthanc.example.com`), open only
