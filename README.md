@@ -99,6 +99,7 @@ CI runs both Python and dashboard suites on every push; the fraud integration su
 ## Documentation
 
 - Architecture decisions: [`docs/decisions.md`](docs/decisions.md)
+- Deployment guide: [`docs/deploy.md`](docs/deploy.md)
 - Deliverables and evidence: [`docs/deliverables.md`](docs/deliverables.md)
 - Fraud architecture: [`AIML-01/docs/architecture.md`](AIML-01/docs/architecture.md)
 - Fraud API: [`AIML-01/docs/api.md`](AIML-01/docs/api.md)

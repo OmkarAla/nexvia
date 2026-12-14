@@ -12,6 +12,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 - Fraud: [`AIML-01/README.md`](../AIML-01/README.md) - `cd AIML-01 && docker compose up --build`
 - Imaging: [`AIML-02/README.md`](../AIML-02/README.md) - `cd AIML-02 && docker compose up --build`
 - Architecture decisions: [`docs/decisions.md`](decisions.md)
+- Deployment guide: [`docs/deploy.md`](deploy.md)
 - Dataset setup: [`docs/data-setup.md`](data-setup.md)
 - Demo scripts: [`AIML-01-demo-script.md`](../AIML-01-demo-script.md), [`AIML-02-demo-script.md`](../AIML-02-demo-script.md)
 

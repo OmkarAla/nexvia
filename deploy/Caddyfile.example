@@ -1,0 +1,23 @@
+# Example Caddy config for the Oracle VM. Replace example.com with your domain,
+# point the A/AAAA records at the VM, and open only 22/80/443 in the security list.
+# Install Caddy, then put this at /etc/caddy/Caddyfile and run `sudo systemctl reload caddy`.
+
+fraud.example.com {
+    reverse_proxy 127.0.0.1:5173
+}
+
+fraud-api.example.com {
+    reverse_proxy 127.0.0.1:8000
+}
+
+imaging.example.com {
+    reverse_proxy 127.0.0.1:5174
+}
+
+imaging-api.example.com {
+    reverse_proxy 127.0.0.1:8001
+}
+
+orthanc.example.com {
+    reverse_proxy 127.0.0.1:8042
+}
