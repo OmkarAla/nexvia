@@ -76,21 +76,74 @@ authorization hold (around US$1), which the bank usually reverses in 3–5 days.
 your bank has online/international transactions enabled for the card, and use a card in
 your own name. You do **not** need to upgrade to Pay As You Go inside the free tier.
 
-### 1. Create the instance
+### 1. Create the instance (console walkthrough)
 
-1. Oracle Cloud → Compute → Instances → Create instance.
-2. Image: **Ubuntu 24.04**.
-3. Shape: **VM.Standard.A1.Flex**, 2 OCPU, 12 GB memory.
-   If your console only allows **1 OCPU / 6 GB**, take it; 1/6 works with the low-memory
-   steps below. If 2/12 is selectable and Always Free eligible, prefer it.
-4. Boot volume: within the 200 GB free allowance.
-5. Add your SSH public key and note the **public IPv4 address**.
-6. After boot, open the instance's subnet **Security List** and add ingress rules:
-   - For direct IP access: TCP **22, 5173, 5174, 8000, 8001, 8042**.
-   - If using Caddy/HTTPS (recommended with a domain): TCP **22, 80, 443** only.
-   Do not open 5432 (Postgres) or 9092/9094 (Kafka).
+Sign in, open the hamburger menu → **Compute → Instances → Create instance**. The form has
+several collapsible sections; use these values for each.
 
-### 2. Install Docker and clone
+**Instance information**
+- Name: `nexvia`
+- Compartment: your root compartment
+- Availability domain: pick the first one. If creation later fails with capacity, pick
+  another AD.
+- Capacity type: `On-demand` if shown
+
+**Image and shape**
+- Click **Change image** → **Platform images** → **Canonical Ubuntu** → **24.04** (22.04
+  also works) → **Select image**.
+- Click **Change shape** → **Ampere** → **VM.Standard.A1.Flex**.
+- Set **OCPU count: 1**, **Memory: 6 GB**. If the console allows 2 OCPU / 12 GB and shows
+  Always Free eligible, use that instead.
+- Confirm the **Always Free eligible** label.
+- Click **Select shape**.
+
+**Networking / Primary VNIC**
+- Virtual cloud network compartment: root
+- Virtual cloud network: choose your default VCN. If there is none, choose **Create new
+  virtual cloud network**, accept its default name, and let it create a **public subnet**
+  (Internet Gateway is created automatically).
+- Subnet: choose a **public** subnet.
+- **Use network security groups to control traffic**: leave unchecked.
+- **Assign a public IPv4 address**: select this.
+- Leave private IP address, hostname, and any "Show advanced options" fields at defaults.
+
+**Add SSH keys**
+- Recommended: **Generate a key pair for me**, then click **Save private key** and **Save
+  public key**. The private key downloads as something like `ssh-key-2026-...key`; keep it.
+- Or choose **Upload public key** and paste your `.pub`.
+- Do not close this page until both downloads complete.
+
+**Boot volume**
+- Enable **Use a custom boot volume size** (or **Specify a custom boot volume size**).
+- Size: **100 GB** (200 GB is the free cap; 100 is plenty).
+- Performance: Balanced/default. Encryption: default. Add no block volumes.
+
+**Tags / Advanced options**
+- Leave tags blank and all Advanced options/defaults unchanged. You do not need Oracle
+  Cloud Agent or Monitoring for this deployment.
+
+Click **Create**. Wait for the instance to change from **Provisioning** to **Running**.
+Open the instance and copy the **Public IPv4 address** under **Primary VNIC**. The Ubuntu
+login user is `ubuntu`.
+
+### 2. Open the ports in the subnet's Security List
+
+Instance page → click the VCN link → **Subnets** → your subnet → **Security Lists** →
+**Default Security List** → **Add Ingress Rules**. Add one rule per port:
+
+| Field | Value |
+|---|---|
+| Stateless | unchecked |
+| Source Type | CIDR |
+| Source CIDR | `0.0.0.0/0` |
+| IP Protocol | TCP |
+| Source Port Range | All |
+| Destination Port Range | `5173` (then repeat for `5174`, `8000`, `8001`, `8042`) |
+
+Leave the existing SSH (22) rule. Add the rules and save. Do not open 5432, 5433, 9092,
+9094, or 5000.
+
+### 3. Install Docker and clone
 
 ```bash
 ssh -i /path/to/key ubuntu@<PUBLIC_IP>
@@ -112,7 +165,7 @@ sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
-### 3. Set the public URLs
+### 4. Set the public URLs
 
 The React dashboards are built with `VITE_API_URL` baked in. Use the VM's public IP (or
 your HTTPS domain) so a visitor's browser does not call its own `localhost`.
@@ -136,7 +189,7 @@ commands. Rebuild the dashboard image whenever you change these values:
 docker compose up -d --build dashboard
 ```
 
-### 4. Live URLs
+### 5. Live URLs
 
 - Fraud: `http://<PUBLIC_IP>:5173` (API `http://<PUBLIC_IP>:8000/health`)
 - Imaging: `http://<PUBLIC_IP>:5174` (API `http://<PUBLIC_IP>:8001/health`)
@@ -145,7 +198,7 @@ The imaging dashboard uses Orthanc for DICOMweb and falls back to the committed 
 studies through the API. The fraud default is the synthetic 5k demo; imaging ships the
 six real NIH ChestX-ray14 studies.
 
-### 5. Optional real IEEE-CIS fraud mode
+### 6. Optional real IEEE-CIS fraud mode
 
 The real 386-feature model is in `artifacts/ieee`; the IEEE data is not in git. From your
 machine that has the local files:
@@ -180,7 +233,7 @@ PUBLIC_FRAUD_API_URL=http://<PUBLIC_IP>:8000 \
 `down -v` clears the synthetic rows before seeding 2,000 real IEEE-CIS rows. The Kaggle
 data stays on your server and is never committed.
 
-### 6. Low-memory mode: 1 OCPU / 6 GB
+### 7. Low-memory mode: 1 OCPU / 6 GB
 
 Both stacks together used about **5.5 GB** with MLflow running; MLflow alone was ~2.2 GB.
 On a 1 OCPU / 6 GB A1 instance:
@@ -209,7 +262,7 @@ On a 1 OCPU / 6 GB A1 instance:
 With 1 vCPU, image builds and the first Torch inference are slow; that is expected. Do not
 add paid shapes or block volumes.
 
-### 7. Optional HTTPS with a domain (Caddy)
+### 8. Optional HTTPS with a domain (Caddy)
 
 Point subdomains at the VM (for example `fraud.example.com`, `fraud-api.example.com`,
 `imaging.example.com`, `imaging-api.example.com`, `orthanc.example.com`), open only
