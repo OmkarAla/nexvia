@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from nexvia_fraud.models.gnn import train_gnn
+from fraud_platform.models.gnn import train_gnn
 
 
 def test_train_gnn_writes_artifacts(tmp_path, demo_df):

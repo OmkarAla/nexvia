@@ -1,4 +1,4 @@
-# AIML-02 - Nexvia Imaging
+# AIML-02 - Imaging Platform
 
 [![Imaging CI](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml)
 

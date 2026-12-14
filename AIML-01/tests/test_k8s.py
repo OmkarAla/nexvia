@@ -31,4 +31,4 @@ def test_kustomize_builds_the_fraud_stack():
     assert "name: feast-materialize" in manifest
     assert "name: postgres" in manifest
     assert "name: kafka" in manifest
-    assert "nexvia-fraud:dev" in manifest
+    assert "fraud-platform:dev" in manifest

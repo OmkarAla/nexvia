@@ -5,7 +5,7 @@ import pydicom
 import pytest
 from PIL import Image
 
-from nexvia_imaging.models.classifier import DenseNetClassifier
+from imaging_platform.models.classifier import DenseNetClassifier
 
 ARTIFACT_DIR = Path("artifacts/demo")
 DEMO_IMAGE = Path("data/demo/cr/study-00/000.dcm")

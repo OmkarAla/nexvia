@@ -7,9 +7,9 @@ import time
 
 import pandas as pd
 
-from nexvia_fraud.config import get_settings
-from nexvia_fraud.streaming.bus import KafkaPublisher
-from nexvia_fraud.streaming.producer import replay
+from fraud_platform.config import get_settings
+from fraud_platform.streaming.bus import KafkaPublisher
+from fraud_platform.streaming.producer import replay
 
 
 def main() -> None:

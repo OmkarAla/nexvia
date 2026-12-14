@@ -4,7 +4,7 @@ setup:
 	python -m pip install -e ".[dev,gnn]"
 
 data:
-	python -m nexvia_fraud.data.generate_demo --n 5000 --out data/demo/transactions.csv
+	python -m fraud_platform.data.generate_demo --n 5000 --out data/demo/transactions.csv
 
 data-real:
 	mkdir -p data/raw/ieee
@@ -12,10 +12,10 @@ data-real:
 	cd data/raw/ieee && unzip -o '*.zip' && rm '*.zip'
 
 train:
-	python -m nexvia_fraud.models.train --data data/demo/transactions.csv --out artifacts/demo --run-id demo-001
+	python -m fraud_platform.models.train --data data/demo/transactions.csv --out artifacts/demo --run-id demo-001
 
 gnn:
-	python -m nexvia_fraud.models.gnn --data data/demo/transactions.csv --out artifacts/demo --run-id demo-gnn-001
+	python -m fraud_platform.models.gnn --data data/demo/transactions.csv --out artifacts/demo --run-id demo-gnn-001
 
 up:
 	docker compose up --build -d
@@ -47,11 +47,11 @@ lint:
 
 ieee-data:
 	kaggle competitions download -c ieee-fraud-detection -p data/raw/ieee --unzip
-	python -m nexvia_fraud.data.load_ieee --data-dir data/raw/ieee --limit 150000
-	python -c "from nexvia_fraud.models.train_ieee import load_raw; load_raw('data/raw/ieee', limit=30000).to_parquet('data/ieee/raw_30k.parquet', index=False)"
+	python -m fraud_platform.data.load_ieee --data-dir data/raw/ieee --limit 150000
+	python -c "from fraud_platform.models.train_ieee import load_raw; load_raw('data/raw/ieee', limit=30000).to_parquet('data/ieee/raw_30k.parquet', index=False)"
 
 ieee-train:
-	python -m nexvia_fraud.models.train_ieee --data data/ieee/raw_30k.parquet --out artifacts/ieee --run-id ieee-raw-001
+	python -m fraud_platform.models.train_ieee --data data/ieee/raw_30k.parquet --out artifacts/ieee --run-id ieee-raw-001
 
 feast-materialize:
 	python scripts/build_feast_features.py

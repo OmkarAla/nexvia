@@ -56,7 +56,7 @@ take is usable the first time.
 
 ## Upload
 
-- YouTube: unlisted, title `Nexvia Fraud - real-time scoring demo`, description with the
+- YouTube: unlisted, title `Fraud Platform - real-time scoring demo`, description with the
   repository link and the main technologies.
 - Add the link to `AIML-01/README.md` (and `AIML-02/README.md` for imaging).
 - Optionally attach the MP4 to the GitHub release; do not commit raw video to git.

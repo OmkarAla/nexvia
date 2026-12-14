@@ -1,4 +1,4 @@
-from nexvia_fraud.config import Settings, get_settings
+from fraud_platform.config import Settings, get_settings
 
 
 def test_defaults():

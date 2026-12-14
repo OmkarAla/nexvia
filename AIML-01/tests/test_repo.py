@@ -1,7 +1,7 @@
 import pytest
 
-from nexvia_fraud.db.models import Alert, Transaction
-from nexvia_fraud.db.repo import (
+from fraud_platform.db.models import Alert, Transaction
+from fraud_platform.db.repo import (
     create_alert_if_absent,
     decide,
     get_alert,

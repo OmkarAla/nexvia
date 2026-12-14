@@ -4,8 +4,8 @@ Two end-to-end machine learning systems built during a project-based internship:
 
 | Folder | Domain | Project |
 |---|---|---|
-| [`AIML-01/`](../AIML-01/) | Fraud detection | Nexvia Fraud - real-time transaction scoring and case review |
-| [`AIML-02/`](../AIML-02/) | Medical imaging | Nexvia Imaging - DICOM review with AI findings and audit |
+| [`AIML-01/`](../AIML-01/) | Fraud detection | Fraud Platform - real-time transaction scoring and case review |
+| [`AIML-02/`](../AIML-02/) | Medical imaging | Imaging Platform - DICOM review with AI findings and audit |
 
 ## Start here
 
@@ -21,14 +21,14 @@ Two end-to-end machine learning systems built during a project-based internship:
 
 | Capability | Where | Evidence |
 |---|---|---|
-| Kafka streaming | `AIML-01/src/nexvia_fraud/streaming`, Compose `kafka` | producer/consumer tests, integration test |
+| Kafka streaming | `AIML-01/src/fraud_platform/streaming`, Compose `kafka` | producer/consumer tests, integration test |
 | XGBoost | `models/train.py`, `models/train_ieee.py` | demo PR-AUC 0.740; IEEE-CIS sample PR-AUC 0.455 |
 | PyTorch Geometric GNN | `models/graph.py`, `models/gnn.py` | GraphSAGE, card PR-AUC 0.582 |
 | Feast | `AIML-01/feature_repo`, `features/feast_service.py` | historical retrieval + online lookup, parity tests |
-| MLflow | `src/nexvia_fraud/tracking.py`, Compose `mlflow` | params, metrics, artifacts logged per run |
-| FastAPI | `src/nexvia_fraud/api` | `/score`, `/alerts`, `/drift`, `/audit` |
+| MLflow | `src/fraud_platform/tracking.py`, Compose `mlflow` | params, metrics, artifacts logged per run |
+| FastAPI | `src/fraud_platform/api` | `/score`, `/alerts`, `/drift`, `/audit` |
 | Kubernetes | `AIML-01/k8s` | deployed on kind; `docs/kubernetes-evidence.md` |
-| Evidently AI | `src/nexvia_fraud/drift` | drift reports and one-open-request gate |
+| Evidently AI | `src/fraud_platform/drift` | drift reports and one-open-request gate |
 | Analyst dashboard | `AIML-01/dashboard` | live feed, case queue, SHAP, model health |
 | Drift-triggered retraining | drift job + `/retraining-requests` | human-gated request, no auto-promote |
 | Imbalance + PR-AUC | trainer + model card | PR-AUC, precision/recall @1% FPR, precision@100 |

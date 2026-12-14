@@ -4,7 +4,7 @@ stages:
     outs:
       - data/nih
   demo_dicom:
-    cmd: python -m nexvia_imaging.data.make_dicom --out data/generated --seed ${seed}
+    cmd: python -m imaging_platform.data.make_dicom --out data/generated --seed ${seed}
     params:
       - seed
     outs:

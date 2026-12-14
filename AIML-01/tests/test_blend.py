@@ -2,9 +2,9 @@ import json
 
 import numpy as np
 
-from nexvia_fraud.models.blend import apply_blender, fit_blender
-from nexvia_fraud.models.gnn import train_gnn
-from nexvia_fraud.models.train import train_model
+from fraud_platform.models.blend import apply_blender, fit_blender
+from fraud_platform.models.gnn import train_gnn
+from fraud_platform.models.train import train_model
 
 
 def test_fit_blender_learns_positive_weights():

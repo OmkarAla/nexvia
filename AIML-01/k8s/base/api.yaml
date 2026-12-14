@@ -14,17 +14,17 @@ spec:
       initContainers:
         - name: wait-for-postgres
           image: postgres:16-alpine
-          command: ["sh", "-c", "until pg_isready -h postgres -U nexvia -d nexvia; do sleep 2; done"]
+          command: ["sh", "-c", "until pg_isready -h postgres -U app -d app; do sleep 2; done"]
           resources:
             requests: {cpu: "10m", memory: "32Mi"}
       containers:
         - name: api
-          image: nexvia-fraud:dev
+          image: fraud-platform:dev
           imagePullPolicy: IfNotPresent
-          command: ["uvicorn", "nexvia_fraud.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+          command: ["uvicorn", "fraud_platform.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
           ports: [{containerPort: 8000}]
           envFrom:
-            - configMapRef: {name: nexvia-config}
+            - configMapRef: {name: fraud-config}
           volumeMounts:
             - {name: feast-data, mountPath: /app/data/feast}
           readinessProbe:

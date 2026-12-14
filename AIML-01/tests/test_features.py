@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from nexvia_fraud.features.service import FeatureService
+from fraud_platform.features.service import FeatureService
 
 EXPECTED_NAMES = [
     "velocity_1h",

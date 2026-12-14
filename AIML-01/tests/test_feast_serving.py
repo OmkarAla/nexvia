@@ -6,12 +6,12 @@ import yaml
 from feast import FeatureStore
 
 from feature_repo.features import ALL_FEATURES, TRANSACTION, build_transaction_view
-from nexvia_fraud.features.feast_service import (
+from fraud_platform.features.feast_service import (
     FeastFeatureService,
     load_training_matrix,
     transaction_refs,
 )
-from nexvia_fraud.features.service import FeatureService
+from fraud_platform.features.service import FeatureService
 from scripts.build_feast_features import build_feast_features
 
 DEMO_CSV = Path("data/demo/transactions.csv")
@@ -24,7 +24,7 @@ def feast_repo(tmp_path_factory):
     (root / "feature_store.yaml").write_text(
         yaml.safe_dump(
             {
-                "project": "nexvia_serve_test",
+                "project": "fraud_serve_test",
                 "registry": str(root / "registry.db"),
                 "provider": "local",
                 "offline_store": {"type": "file"},

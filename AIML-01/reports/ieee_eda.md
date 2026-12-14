@@ -51,5 +51,5 @@ This is the heavy imbalance the brief calls out. Accuracy is meaningless; the pr
 
 ## Notes
 
-- The loader maps card1/DeviceInfo/email/addr1 into the project schema; the mapping is documented in `src/nexvia_fraud/data/load_ieee.py`.
+- The loader maps card1/DeviceInfo/email/addr1 into the project schema; the mapping is documented in `src/fraud_platform/data/load_ieee.py`.
 - The demo artifacts in `artifacts/demo/` remain synthetic; real-data artifacts are written to `artifacts/ieee/`.

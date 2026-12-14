@@ -1,6 +1,6 @@
 """Feast repository entry point; definitions live in the package."""
 
-from nexvia_fraud.features.feast_definitions import (  # noqa: F401
+from fraud_platform.features.feast_definitions import (  # noqa: F401
     ALL_FEATURES,
     CARD,
     DEFAULT_SOURCE,

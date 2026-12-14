@@ -8,11 +8,11 @@ semantic versioning.
 
 ### Added
 
-- **Nexvia Fraud** (`AIML-01`): Kafka replay pipeline, XGBoost scorer with TreeSHAP,
+- **Fraud Platform** (`AIML-01`): Kafka replay pipeline, XGBoost scorer with TreeSHAP,
   GraphSAGE card model with a logistic blend, Feast feature store with online serving,
   Postgres persistence, FastAPI, React review dashboard, Evidently drift reports,
   human-gated retraining requests, hash-chained audit log, and Kustomize manifests.
-- **Nexvia Imaging** (`AIML-02`): Orthanc/DICOMweb ingestion, DenseNet-121 findings with
+- **Imaging Platform** (`AIML-02`): Orthanc/DICOMweb ingestion, DenseNet-121 findings with
   Grad-CAM, MONAI 3D U-Net segmentation, FastAPI, React + Cornerstone3D viewer,
   approve/reject workflow with an audit chain, and a DVC data pipeline.
 - Demo scripts and presentation decks for both projects.

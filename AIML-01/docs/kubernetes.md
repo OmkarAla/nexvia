@@ -13,12 +13,12 @@ k8s/
 ## Build and load images
 
 ```bash
-docker build -t nexvia-fraud:dev .
-docker build -t nexvia-fraud-dashboard:dev ./dashboard
+docker build -t fraud-platform:dev .
+docker build -t fraud-review-dashboard:dev ./dashboard
 
-kind create cluster --name nexvia
-kind load docker-image nexvia-fraud:dev --name nexvia
-kind load docker-image nexvia-fraud-dashboard:dev --name nexvia
+kind create cluster --name fraud
+kind load docker-image fraud-platform:dev --name fraud
+kind load docker-image fraud-review-dashboard:dev --name fraud
 ```
 
 Docker Desktop Kubernetes can use the local images directly without `kind load`.
@@ -27,16 +27,16 @@ Docker Desktop Kubernetes can use the local images directly without `kind load`.
 
 ```bash
 kubectl apply -k k8s/overlays/kind
-kubectl -n nexvia wait --for=condition=complete job/seed --timeout=180s
-kubectl -n nexvia wait --for=condition=complete job/feast-materialize --timeout=180s
-kubectl -n nexvia get pods
+kubectl -n fraud wait --for=condition=complete job/seed --timeout=180s
+kubectl -n fraud wait --for=condition=complete job/feast-materialize --timeout=180s
+kubectl -n fraud get pods
 ```
 
 Then forward the two services:
 
 ```bash
-kubectl -n nexvia port-forward svc/api 8000:8000
-kubectl -n nexvia port-forward svc/dashboard 8080:80
+kubectl -n fraud port-forward svc/api 8000:8000
+kubectl -n fraud port-forward svc/dashboard 8080:80
 ```
 
 - Dashboard: <http://localhost:8080>

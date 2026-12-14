@@ -22,11 +22,11 @@ spec:
       restartPolicy: Never
       containers:
         - name: feast-materialize
-          image: nexvia-fraud:dev
+          image: fraud-platform:dev
           imagePullPolicy: IfNotPresent
           command: ["python", "scripts/feast_materialize.py"]
           envFrom:
-            - configMapRef: {name: nexvia-config}
+            - configMapRef: {name: fraud-config}
           volumeMounts:
             - {name: feast-data, mountPath: /app/data/feast}
       volumes:

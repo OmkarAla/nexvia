@@ -2,27 +2,27 @@
 
 Date: 2026-11-21
 Cluster: kind v0.33.0, node v1.37.0 (single control-plane)
-Images: nexvia-fraud:dev, nexvia-fraud-dashboard:dev (loaded into kind)
+Images: fraud-platform:dev, fraud-review-dashboard:dev (loaded into kind)
 
 ## Nodes
 ```
 NAME                   STATUS   ROLES           AGE   VERSION
-nexvia-control-plane   Ready    control-plane   39m   v1.37.0
+fraud-control-plane   Ready    control-plane   39m   v1.37.0
 ```
 
 ## Pods
 ```
 NAME                            READY   STATUS      RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
-api-5db45db9b7-kjf7k            1/1     Running     0          2m31s   10.244.0.37   nexvia-control-plane   <none>           <none>
-consumer-66d5c856d7-fv4zq       1/1     Running     0          2m31s   10.244.0.36   nexvia-control-plane   <none>           <none>
-dashboard-767684c84f-sknjj      1/1     Running     0          45s     10.244.0.38   nexvia-control-plane   <none>           <none>
-drift-monitor-f8958dc88-hmrc5   1/1     Running     0          14m     10.244.0.31   nexvia-control-plane   <none>           <none>
-feast-materialize-8vfxq         0/1     Completed   0          2m59s   10.244.0.35   nexvia-control-plane   <none>           <none>
-kafka-65cdf844bc-9xclz          1/1     Running     0          21m     10.244.0.25   nexvia-control-plane   <none>           <none>
-postgres-7bb8bcdb74-pksnm       1/1     Running     0          37m     10.244.0.13   nexvia-control-plane   <none>           <none>
-producer-6bf7b8bb97-nfnwt       1/1     Running     0          37m     10.244.0.9    nexvia-control-plane   <none>           <none>
-redis-56898d8dd7-pmk7c          1/1     Running     0          37m     10.244.0.10   nexvia-control-plane   <none>           <none>
-seed-cdgjh                      0/1     Completed   0          37m     10.244.0.12   nexvia-control-plane   <none>           <none>
+api-5db45db9b7-kjf7k            1/1     Running     0          2m31s   10.244.0.37   fraud-control-plane   <none>           <none>
+consumer-66d5c856d7-fv4zq       1/1     Running     0          2m31s   10.244.0.36   fraud-control-plane   <none>           <none>
+dashboard-767684c84f-sknjj      1/1     Running     0          45s     10.244.0.38   fraud-control-plane   <none>           <none>
+drift-monitor-f8958dc88-hmrc5   1/1     Running     0          14m     10.244.0.31   fraud-control-plane   <none>           <none>
+feast-materialize-8vfxq         0/1     Completed   0          2m59s   10.244.0.35   fraud-control-plane   <none>           <none>
+kafka-65cdf844bc-9xclz          1/1     Running     0          21m     10.244.0.25   fraud-control-plane   <none>           <none>
+postgres-7bb8bcdb74-pksnm       1/1     Running     0          37m     10.244.0.13   fraud-control-plane   <none>           <none>
+producer-6bf7b8bb97-nfnwt       1/1     Running     0          37m     10.244.0.9    fraud-control-plane   <none>           <none>
+redis-56898d8dd7-pmk7c          1/1     Running     0          37m     10.244.0.10   fraud-control-plane   <none>           <none>
+seed-cdgjh                      0/1     Completed   0          37m     10.244.0.12   fraud-control-plane   <none>           <none>
 ```
 
 ## Jobs

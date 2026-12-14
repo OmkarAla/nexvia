@@ -6,12 +6,12 @@ import argparse
 
 import pandas as pd
 
-from nexvia_fraud.config import get_settings
-from nexvia_fraud.db.engine import make_engine, make_session_factory
-from nexvia_fraud.db.repo import init_db
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.scorer import Scorer
-from nexvia_fraud.scoring import score_transaction
+from fraud_platform.config import get_settings
+from fraud_platform.db.engine import make_engine, make_session_factory
+from fraud_platform.db.repo import init_db
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.scorer import Scorer
+from fraud_platform.scoring import score_transaction
 
 
 def main() -> None:

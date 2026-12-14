@@ -108,10 +108,10 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span className="logo" aria-hidden="true">
-            N
+            F
           </span>
           <div>
-            <h1>Nexvia Fraud Review</h1>
+            <h1>Fraud Review</h1>
             <p className="muted small">Real-time scoring · analyst case workflow</p>
           </div>
         </div>

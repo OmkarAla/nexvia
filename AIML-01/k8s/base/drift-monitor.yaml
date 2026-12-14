@@ -14,14 +14,14 @@ spec:
       initContainers:
         - name: wait-for-postgres
           image: postgres:16-alpine
-          command: ["sh", "-c", "until pg_isready -h postgres -U nexvia -d nexvia; do sleep 2; done"]
+          command: ["sh", "-c", "until pg_isready -h postgres -U app -d app; do sleep 2; done"]
       containers:
         - name: drift-monitor
-          image: nexvia-fraud:dev
+          image: fraud-platform:dev
           imagePullPolicy: IfNotPresent
           command: ["python", "scripts/drift_job.py", "--interval", "60"]
           envFrom:
-            - configMapRef: {name: nexvia-config}
+            - configMapRef: {name: fraud-config}
           resources:
             requests: {cpu: "100m", memory: "256Mi"}
             limits: {cpu: "500m", memory: "512Mi"}

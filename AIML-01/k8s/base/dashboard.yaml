@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: dashboard
-          image: nexvia-fraud-dashboard:dev
+          image: fraud-review-dashboard:dev
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 80}]
           readinessProbe:

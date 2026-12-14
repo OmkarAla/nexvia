@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from nexvia_fraud.models.scorer import Scorer
-from nexvia_fraud.models.train import train_model
+from fraud_platform.models.scorer import Scorer
+from fraud_platform.models.train import train_model
 
 
 @pytest.fixture(scope="module")

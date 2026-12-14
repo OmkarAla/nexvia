@@ -2,13 +2,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from nexvia_fraud.db.models import DriftReport, Transaction
-from nexvia_fraud.db.repo import (
+from fraud_platform.db.models import DriftReport, Transaction
+from fraud_platform.db.repo import (
     list_retraining_requests,
     upsert_transaction,
 )
-from nexvia_fraud.drift.job import run_drift_check
-from nexvia_fraud.features.service import FEATURE_NAMES
+from fraud_platform.drift.job import run_drift_check
+from fraud_platform.features.service import FEATURE_NAMES
 
 
 @pytest.fixture

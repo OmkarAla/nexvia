@@ -27,7 +27,7 @@ The stack is already running: a populated case queue (the view caps at 100 shown
 
 **Say:**
 
-> "This is AIML-01, Nexvia Fraud: a real-time transaction fraud platform. A producer replays a transaction stream into Kafka, a consumer scores each transaction with XGBoost and a GraphSAGE graph model, and alerts land in Postgres. Analysts review them here. Everything is synthetic demo data — this is not a production fraud engine."
+> "This is AIML-01, Fraud Platform: a real-time transaction fraud platform. A producer replays a transaction stream into Kafka, a consumer scores each transaction with XGBoost and a GraphSAGE graph model, and alerts land in Postgres. Analysts review them here. Everything is synthetic demo data — this is not a production fraud engine."
 
 > "The stack is Kafka, FastAPI, PostgreSQL, React, Feast for feature definitions, MLflow for experiment tracking, Evidently for drift, and Kustomize manifests for Kubernetes."
 

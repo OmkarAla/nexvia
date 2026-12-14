@@ -12,12 +12,12 @@ from pathlib import Path
 
 import pydicom
 
-from nexvia_imaging.config import get_settings
-from nexvia_imaging.db.engine import make_engine, make_session_factory
-from nexvia_imaging.db.repo import init_db, list_studies
-from nexvia_imaging.models.classifier import DenseNetClassifier
-from nexvia_imaging.models.segmenter import SpleenSegmenter
-from nexvia_imaging.worker.pipeline import process_study
+from imaging_platform.config import get_settings
+from imaging_platform.db.engine import make_engine, make_session_factory
+from imaging_platform.db.repo import init_db, list_studies
+from imaging_platform.models.classifier import DenseNetClassifier
+from imaging_platform.models.segmenter import SpleenSegmenter
+from imaging_platform.worker.pipeline import process_study
 
 
 class LocalStudyClient:

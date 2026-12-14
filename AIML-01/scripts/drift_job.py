@@ -6,10 +6,10 @@ import argparse
 import json
 import time
 
-from nexvia_fraud.config import get_settings
-from nexvia_fraud.db.engine import make_engine, make_session_factory
-from nexvia_fraud.db.repo import init_db
-from nexvia_fraud.drift.job import run_drift_check
+from fraud_platform.config import get_settings
+from fraud_platform.db.engine import make_engine, make_session_factory
+from fraud_platform.db.repo import init_db
+from fraud_platform.drift.job import run_drift_check
 
 
 def main() -> None:

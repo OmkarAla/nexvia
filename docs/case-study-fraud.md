@@ -1,6 +1,6 @@
 # Case study: real-time fraud scoring at demo scale
 
-This is the story behind `AIML-01` (Nexvia Fraud): what it does, the decisions that
+This is the story behind `AIML-01` (Fraud Platform): what it does, the decisions that
 mattered, the numbers, and the parts that are deliberately unfinished.
 
 ## Context

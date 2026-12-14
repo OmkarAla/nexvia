@@ -1,4 +1,4 @@
-project: nexvia_fraud
+project: fraud_platform
 registry: ../data/feast/registry.db
 provider: local
 offline_store:

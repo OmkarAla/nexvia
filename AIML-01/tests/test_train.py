@@ -2,8 +2,8 @@ import json
 
 import pandas as pd
 
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.train import train_model
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.train import train_model
 
 
 def test_training_writes_artifacts_and_metrics(tmp_path, demo_df):

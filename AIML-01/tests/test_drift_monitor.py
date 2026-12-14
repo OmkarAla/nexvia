@@ -1,7 +1,7 @@
 import pandas as pd
 
-from nexvia_fraud.drift.monitor import compute_drift
-from nexvia_fraud.features.service import FeatureService
+from fraud_platform.drift.monitor import compute_drift
+from fraud_platform.features.service import FeatureService
 
 
 def _features(demo_df, rows: int = 400) -> pd.DataFrame:

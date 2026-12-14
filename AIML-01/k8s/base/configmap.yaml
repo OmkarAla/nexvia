@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: nexvia-config
+  name: fraud-config
 data:
-  DATABASE_URL: postgresql+psycopg://nexvia:nexvia@postgres:5432/nexvia
+  DATABASE_URL: postgresql+psycopg://app:app@postgres:5432/app
   KAFKA_BOOTSTRAP: kafka:9092
   RAW_TOPIC: transactions.raw
   SCORED_TOPIC: transactions.scored

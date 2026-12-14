@@ -10,10 +10,10 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.blend import apply_blender
-from nexvia_fraud.models.gnn import score_cards_before
-from nexvia_fraud.models.scorer import Scorer
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.blend import apply_blender
+from fraud_platform.models.gnn import score_cards_before
+from fraud_platform.models.scorer import Scorer
 
 
 def main() -> None:

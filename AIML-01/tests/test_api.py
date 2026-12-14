@@ -4,12 +4,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from nexvia_fraud.api.main import create_app
-from nexvia_fraud.config import Settings
-from nexvia_fraud.db.models import Base
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.scorer import Scorer
-from nexvia_fraud.models.train import train_model
+from fraud_platform.api.main import create_app
+from fraud_platform.config import Settings
+from fraud_platform.db.models import Base
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.scorer import Scorer
+from fraud_platform.models.train import train_model
 
 
 @pytest.fixture(scope="module")
@@ -157,7 +157,7 @@ def test_naive_event_time_is_422(client, demo_df):
 def test_non_finite_amount_is_rejected(client, demo_df):
     from pydantic import ValidationError
 
-    from nexvia_fraud.api.schemas import ScoreRequest
+    from fraud_platform.api.schemas import ScoreRequest
 
     body = _payload(demo_df.iloc[0], transaction_id="inf-1")
     body["amount"] = float("inf")
@@ -197,7 +197,7 @@ def test_drift_endpoint_is_empty_before_first_run(client):
 
 
 def test_drift_and_retraining_endpoints(api_env):
-    from nexvia_fraud.db.repo import (
+    from fraud_platform.db.repo import (
         create_retraining_request_if_absent,
         save_drift_report,
     )

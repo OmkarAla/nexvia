@@ -7,14 +7,14 @@ import pandas as pd
 import pytest
 from sqlalchemy import select
 
-from nexvia_fraud.config import Settings
-from nexvia_fraud.db.engine import make_engine, make_session_factory
-from nexvia_fraud.db.models import Alert, Transaction
-from nexvia_fraud.db.repo import init_db
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.scorer import Scorer
-from nexvia_fraud.streaming.bus import KafkaConsumer, KafkaPublisher
-from nexvia_fraud.streaming.consumer import handle_message
+from fraud_platform.config import Settings
+from fraud_platform.db.engine import make_engine, make_session_factory
+from fraud_platform.db.models import Alert, Transaction
+from fraud_platform.db.repo import init_db
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.scorer import Scorer
+from fraud_platform.streaming.bus import KafkaConsumer, KafkaPublisher
+from fraud_platform.streaming.consumer import handle_message
 
 pytestmark = pytest.mark.integration
 

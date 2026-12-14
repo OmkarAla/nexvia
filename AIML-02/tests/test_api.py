@@ -4,9 +4,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from nexvia_imaging.api.main import create_app
-from nexvia_imaging.db.models import Base
-from nexvia_imaging.db.repo import upsert_study
+from imaging_platform.api.main import create_app
+from imaging_platform.db.models import Base
+from imaging_platform.db.repo import upsert_study
 
 STUDY = {
     "study_uid": "1.2.3",

@@ -1,4 +1,4 @@
-from nexvia_imaging.config import Settings, get_settings
+from imaging_platform.config import Settings, get_settings
 
 
 def test_defaults():

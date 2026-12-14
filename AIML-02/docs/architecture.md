@@ -57,10 +57,10 @@ Each decision appends a row with `hash = SHA256(prev_hash || canonical(payload))
 
 | Path | Role |
 |---|---|
-| `src/nexvia_imaging/data/make_dicom.py` | deterministic synthetic CR/CT studies |
-| `src/nexvia_imaging/dicom/client.py` | Orthanc + DICOMweb transport |
-| `src/nexvia_imaging/models/classifier.py` | DenseNet-121 inference + Grad-CAM |
-| `src/nexvia_imaging/worker/` | polling, processing, cursor |
-| `src/nexvia_imaging/api/` | studies, decisions, audit |
+| `src/imaging_platform/data/make_dicom.py` | deterministic synthetic CR/CT studies |
+| `src/imaging_platform/dicom/client.py` | Orthanc + DICOMweb transport |
+| `src/imaging_platform/models/classifier.py` | DenseNet-121 inference + Grad-CAM |
+| `src/imaging_platform/worker/` | polling, processing, cursor |
+| `src/imaging_platform/api/` | studies, decisions, audit |
 | `dashboard/src/components/DicomViewer.tsx` | Cornerstone3D stack viewport |
 | `training/train_classifier.py` | NIH ChestX-ray14 training |

@@ -26,11 +26,11 @@ spec:
           image: postgres:16-alpine
           ports: [{containerPort: 5432}]
           envFrom:
-            - secretRef: {name: nexvia-secrets}
+            - secretRef: {name: fraud-secrets}
           volumeMounts:
             - {name: data, mountPath: /var/lib/postgresql/data}
           readinessProbe:
-            exec: {command: ["pg_isready", "-U", "nexvia", "-d", "nexvia"]}
+            exec: {command: ["pg_isready", "-U", "app", "-d", "app"]}
             initialDelaySeconds: 5
             periodSeconds: 5
           resources:

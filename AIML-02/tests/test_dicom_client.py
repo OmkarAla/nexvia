@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from nexvia_imaging.dicom.client import OrthancClient
+from imaging_platform.dicom.client import OrthancClient
 
 
 def _client(handler) -> OrthancClient:

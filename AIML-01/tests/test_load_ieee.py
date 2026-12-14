@@ -1,6 +1,6 @@
 import pandas as pd
 
-from nexvia_fraud.data.load_ieee import load_ieee, summarize_ieee, write_eda_report
+from fraud_platform.data.load_ieee import load_ieee, summarize_ieee, write_eda_report
 
 
 def _write_raw(tmp_path):

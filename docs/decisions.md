@@ -15,7 +15,7 @@ would not exercise delivery semantics.
 workload. The pipeline is at-least-once; correctness comes from idempotent database
 writes keyed by `transaction_id`, not from Kafka exactly-once.
 
-**Code:** `AIML-01/src/nexvia_fraud/streaming/`, `AIML-01/docker-compose.yml`.
+**Code:** `AIML-01/src/fraud_platform/streaming/`, `AIML-01/docker-compose.yml`.
 
 ## ADR-002: One scoring function for the API and the consumer
 
@@ -27,7 +27,7 @@ thresholding, persistence, and alert creation.
 **Trade-off:** The API and stream share a module and a database schema; a breaking
 change affects both. That coupling is preferable to scoring divergence.
 
-**Code:** `AIML-01/src/nexvia_fraud/scoring.py`.
+**Code:** `AIML-01/src/fraud_platform/scoring.py`.
 
 ## ADR-003: Feast with a local fallback
 
@@ -42,7 +42,7 @@ versioned offline definition and an online store with parity tests.
 transactions fall back to computed features, which keeps the demo available but means
 serving is not purely Feast.
 
-**Code:** `AIML-01/feature_repo/`, `AIML-01/src/nexvia_fraud/features/feast_service.py`,
+**Code:** `AIML-01/feature_repo/`, `AIML-01/src/fraud_platform/features/feast_service.py`,
 `AIML-01/tests/test_feast*.py`.
 
 ## ADR-004: XGBoost plus GraphSAGE, blended in log-odds
@@ -59,8 +59,8 @@ from 0.740 to 0.839 on the demo split.
 XGBoost component, and the blend is fitted on one validation window rather than
 out-of-fold folds.
 
-**Code:** `AIML-01/src/nexvia_fraud/models/gnn.py`,
-`AIML-01/src/nexvia_fraud/models/blend.py`.
+**Code:** `AIML-01/src/fraud_platform/models/gnn.py`,
+`AIML-01/src/fraud_platform/models/blend.py`.
 
 ## ADR-005: Postgres for state plus a hash-chained audit log
 
@@ -74,7 +74,7 @@ transaction and its alert are committed together.
 external anchoring. Deleting a tail row is detectable unless the head row is also
 edited.
 
-**Code:** `AIML-01/src/nexvia_fraud/audit/`, `AIML-01/src/nexvia_fraud/db/`.
+**Code:** `AIML-01/src/fraud_platform/audit/`, `AIML-01/src/fraud_platform/db/`.
 
 ## ADR-006: Drift monitoring with a human gate
 
@@ -87,7 +87,7 @@ visible without changing production behaviour.
 **Trade-off:** Drift is not proof of degradation, and the request does not retrain
 anything. That is deliberate; delayed-label evaluation is a documented gap.
 
-**Code:** `AIML-01/src/nexvia_fraud/drift/`, `AIML-01/scripts/drift_job.py`.
+**Code:** `AIML-01/src/fraud_platform/drift/`, `AIML-01/scripts/drift_job.py`.
 
 ## ADR-007: Kustomize on kind for the deployment demo
 
@@ -112,8 +112,8 @@ Orthanc also gives a realistic upload/list/fetch workflow.
 **Trade-off:** An extra service and a stable-study polling loop. Idempotency is keyed by
 `StudyInstanceUID`, so a rerun replaces findings instead of duplicating them.
 
-**Code:** `AIML-02/src/nexvia_imaging/dicom/`,
-`AIML-02/src/nexvia_imaging/worker/`.
+**Code:** `AIML-02/src/imaging_platform/dicom/`,
+`AIML-02/src/imaging_platform/worker/`.
 
 ## ADR-009: DenseNet-121 plus Grad-CAM, ranked not diagnosed
 
@@ -126,7 +126,7 @@ binary diagnosis would overstate the model.
 **Trade-off:** Scores are not calibrated, and the 0.5 threshold is not clinically
 meaningful. The UI highlights the top findings instead of declaring disease.
 
-**Code:** `AIML-02/src/nexvia_imaging/models/classifier.py`.
+**Code:** `AIML-02/src/imaging_platform/models/classifier.py`.
 
 ## ADR-010: MONAI 3D U-Net, with empty-mask suppression
 
@@ -140,4 +140,4 @@ overlay only when the model finds a spleen.
 mask is deliberate: a fabricated overlay would be worse than showing none.
 
 **Code:** `AIML-02/training/train_unet.py`,
-`AIML-02/src/nexvia_imaging/models/segmenter.py`.
+`AIML-02/src/imaging_platform/models/segmenter.py`.

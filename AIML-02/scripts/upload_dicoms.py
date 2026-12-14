@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from nexvia_imaging.config import get_settings
-from nexvia_imaging.dicom.client import OrthancClient
+from imaging_platform.config import get_settings
+from imaging_platform.dicom.client import OrthancClient
 
 
 def main() -> None:

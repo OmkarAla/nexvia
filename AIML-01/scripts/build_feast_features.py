@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from nexvia_fraud.features.service import FeatureService
+from fraud_platform.features.service import FeatureService
 
 
 def build_feast_features(csv_path: str | Path, out_path: str | Path) -> pd.DataFrame:

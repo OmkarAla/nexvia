@@ -1,7 +1,7 @@
 import pytest
 
-from nexvia_fraud.db.models import DriftReport
-from nexvia_fraud.db.repo import (
+from fraud_platform.db.models import DriftReport
+from fraud_platform.db.repo import (
     create_retraining_request_if_absent,
     latest_drift_report,
     list_retraining_requests,

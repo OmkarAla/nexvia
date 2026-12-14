@@ -2,14 +2,14 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: nexvia
-      POSTGRES_PASSWORD: nexvia
-      POSTGRES_DB: nexvia
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
     ports:
       # 5433 on the host so the fraud stack can keep 5432
       - "5433:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nexvia -d nexvia"]
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -22,7 +22,7 @@ services:
       - "8042:8042"
       - "4242:4242"
     environment:
-      ORTHANC__NAME: nexvia
+      ORTHANC__NAME: imaging
       ORTHANC__AUTHENTICATION_ENABLED: "false"
       ORTHANC__DICOM_WEB__ENABLE: "true"
       ORTHANC__DICOM_WEB__ROOT: /dicom-web/
@@ -40,7 +40,7 @@ services:
     build: .
     command: python scripts/upload_dicoms.py --url http://orthanc:8042
     environment: &imaging_env
-      DATABASE_URL: postgresql+psycopg://nexvia:nexvia@postgres:5432/nexvia
+      DATABASE_URL: postgresql+psycopg://app:app@postgres:5432/app
       ORTHANC_URL: http://orthanc:8042
       ORTHANC_USER: orthanc
       ORTHANC_PASSWORD: orthanc
@@ -53,7 +53,7 @@ services:
 
   api:
     build: .
-    command: uvicorn nexvia_imaging.api.app:app --host 0.0.0.0 --port 8000
+    command: uvicorn imaging_platform.api.app:app --host 0.0.0.0 --port 8000
     environment: *imaging_env
     ports:
       - "8001:8000"
@@ -75,7 +75,7 @@ services:
 
   worker:
     build: .
-    command: python -m nexvia_imaging.worker.runner
+    command: python -m imaging_platform.worker.runner
     environment: *imaging_env
     volumes:
       - overlays-data:/app/data/overlays

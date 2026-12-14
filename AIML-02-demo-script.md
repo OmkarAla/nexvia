@@ -26,7 +26,7 @@ The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
 
 **Say:**
 
-> "This is AIML-02, Nexvia Imaging. A synthetic DICOM study is uploaded to Orthanc; a worker fetches it over DICOMweb, runs a DenseNet-121 classifier for 14 NIH findings, produces Grad-CAM overlays, and stores the result. A radiologist reviews it here and approves or rejects it. Every decision is audited."
+> "This is AIML-02, Imaging Platform. A synthetic DICOM study is uploaded to Orthanc; a worker fetches it over DICOMweb, runs a DenseNet-121 classifier for 14 NIH findings, produces Grad-CAM overlays, and stores the result. A radiologist reviews it here and approves or rejects it. Every decision is audited."
 
 > "This is education and research only — synthetic studies and a public research dataset, not a medical device. The banner stays visible on every page."
 

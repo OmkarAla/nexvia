@@ -1,10 +1,10 @@
-from nexvia_fraud.models.train import train_model
+from fraud_platform.models.train import train_model
 
 
 def test_training_logs_an_mlflow_run(tmp_path, demo_df, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("MLFLOW_TRACKING_URI", "sqlite:///./mlruns.db")
-    monkeypatch.setenv("NEXVIA_DISABLE_MLFLOW", "0")
+    monkeypatch.setenv("DISABLE_MLFLOW", "0")
 
     train_model(demo_df, str(tmp_path / "model"), run_id="tracking-test")
 

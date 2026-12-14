@@ -1,4 +1,4 @@
-from nexvia_fraud.data.generate_demo import generate_demo_transactions
+from fraud_platform.data.generate_demo import generate_demo_transactions
 
 
 def test_schema_and_determinism():

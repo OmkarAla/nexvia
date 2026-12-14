@@ -5,14 +5,14 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from nexvia_fraud.config import Settings
-from nexvia_fraud.db.models import Alert, Base, Transaction
-from nexvia_fraud.features.service import FeatureService
-from nexvia_fraud.models.scorer import Scorer
-from nexvia_fraud.models.train import train_model
-from nexvia_fraud.streaming.bus import InMemoryBus
-from nexvia_fraud.streaming.consumer import consume_one, handle_message
-from nexvia_fraud.streaming.producer import replay
+from fraud_platform.config import Settings
+from fraud_platform.db.models import Alert, Base, Transaction
+from fraud_platform.features.service import FeatureService
+from fraud_platform.models.scorer import Scorer
+from fraud_platform.models.train import train_model
+from fraud_platform.streaming.bus import InMemoryBus
+from fraud_platform.streaming.consumer import consume_one, handle_message
+from fraud_platform.streaming.producer import replay
 
 
 @pytest.fixture(scope="module")

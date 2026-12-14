@@ -1,6 +1,6 @@
 import pandas as pd
 
-from nexvia_fraud.models.graph import build_graph
+from fraud_platform.models.graph import build_graph
 
 
 def _frame() -> pd.DataFrame:

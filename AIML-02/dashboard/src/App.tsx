@@ -79,9 +79,9 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <span className="logo">N</span>
+          <span className="logo">I</span>
           <div>
-            <h1>Nexvia Imaging Review</h1>
+            <h1>Imaging Review</h1>
             <p className="muted small">DICOM · AI findings · radiologist decision</p>
           </div>
         </div>

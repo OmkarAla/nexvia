@@ -1,14 +1,14 @@
 import os
 
-os.environ.setdefault("NEXVIA_DISABLE_MLFLOW", "1")
+os.environ.setdefault("DISABLE_MLFLOW", "1")
 
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from nexvia_fraud.data.generate_demo import generate_demo_transactions
-from nexvia_fraud.db.models import Base
+from fraud_platform.data.generate_demo import generate_demo_transactions
+from fraud_platform.db.models import Base
 
 
 @pytest.fixture(scope="session")

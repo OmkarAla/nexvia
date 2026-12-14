@@ -1,4 +1,4 @@
-# Nexvia - AI/ML Portfolio
+# AI/ML Portfolio
 
 [![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
 [![Imaging CI](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/imaging-ci.yml)
@@ -7,8 +7,8 @@ Two end-to-end machine learning systems built during a project-based internship:
 
 | Folder | Domain | Project | Status |
 |---|---|---|---|
-| [`AIML-01/`](AIML-01/) | Fraud detection | Nexvia Fraud - real-time transaction scoring and case review | **Built** |
-| [`AIML-02/`](AIML-02/) | Medical imaging | Nexvia Imaging - DICOM review with AI findings and audit | **Built** |
+| [`AIML-01/`](AIML-01/) | Fraud detection | Fraud Platform - real-time transaction scoring and case review | **Built** |
+| [`AIML-02/`](AIML-02/) | Medical imaging | Imaging Platform - DICOM review with AI findings and audit | **Built** |
 
 > Both are education projects. The fraud system runs on synthetic data; the imaging system uses public research datasets with an explicit "not for clinical use" notice.
 
@@ -17,7 +17,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 ```
 .
 ├── AIML-01/               # project 2: fraud (complete)
-│   ├── src/nexvia_fraud/  # API, streaming, features, models, drift, audit
+│   ├── src/fraud_platform/  # API, streaming, features, models, drift, audit
 │   ├── dashboard/         # React + Vite review UI
 │   ├── tests/             # unit + integration
 │   ├── artifacts/demo/    # trained XGBoost, GraphSAGE, blend, reference data
@@ -47,11 +47,11 @@ Without Docker:
 ```bash
 cd AIML-01
 python -m pip install -e ".[dev,gnn]"
-python -m nexvia_fraud.data.generate_demo --n 5000 --out data/demo/transactions.csv
-python -m nexvia_fraud.models.train --data data/demo/transactions.csv --out artifacts/demo --run-id demo-001
-python -m nexvia_fraud.models.gnn --data data/demo/transactions.csv --out artifacts/demo --run-id demo-gnn-001
+python -m fraud_platform.data.generate_demo --n 5000 --out data/demo/transactions.csv
+python -m fraud_platform.models.train --data data/demo/transactions.csv --out artifacts/demo --run-id demo-001
+python -m fraud_platform.models.gnn --data data/demo/transactions.csv --out artifacts/demo --run-id demo-gnn-001
 python scripts/seed.py --limit 600
-uvicorn nexvia_fraud.api.app:app --port 8000
+uvicorn fraud_platform.api.app:app --port 8000
 ```
 
 Full details, metrics, architecture diagrams, and limitations are in [`AIML-01/README.md`](AIML-01/README.md).
@@ -113,7 +113,7 @@ history remains inspectable alongside the imaging project.
 
 ## Data and ethics
 
-No Kaggle or medical data is redistributed. Demo fraud data is generated deterministically by `AIML-01/src/nexvia_fraud/data/generate_demo.py`. The imaging project uses public research datasets under their licenses and carries a prominent non-clinical-use notice.
+No Kaggle or medical data is redistributed. Demo fraud data is generated deterministically by `AIML-01/src/fraud_platform/data/generate_demo.py`. The imaging project uses public research datasets under their licenses and carries a prominent non-clinical-use notice.
 
 ## Repository conventions
 

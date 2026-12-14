@@ -6,8 +6,8 @@ import argparse
 
 import pandas as pd
 
-from nexvia_fraud.config import get_settings
-from nexvia_fraud.features.feast_service import apply_and_materialize
+from fraud_platform.config import get_settings
+from fraud_platform.features.feast_service import apply_and_materialize
 
 
 def main() -> None:

@@ -17,11 +17,11 @@ spec:
           command: ["sh", "-c", "until nc -z kafka 9092; do sleep 2; done"]
       containers:
         - name: producer
-          image: nexvia-fraud:dev
+          image: fraud-platform:dev
           imagePullPolicy: IfNotPresent
           command: ["python", "scripts/replay.py", "--rate", "2", "--loop"]
           envFrom:
-            - configMapRef: {name: nexvia-config}
+            - configMapRef: {name: fraud-config}
           resources:
             requests: {cpu: "100m", memory: "128Mi"}
             limits: {cpu: "500m", memory: "256Mi"}

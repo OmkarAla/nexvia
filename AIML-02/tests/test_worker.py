@@ -3,12 +3,12 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.pool import StaticPool
 
-from nexvia_imaging.data.make_dicom import generate_cr_study
-from nexvia_imaging.db.models import Base, Study
-from nexvia_imaging.db.repo import get_cursor, list_studies
-from nexvia_imaging.models.classifier import Finding
-from nexvia_imaging.worker.main import run_once
-from nexvia_imaging.worker.pipeline import process_study, to_display_image
+from imaging_platform.data.make_dicom import generate_cr_study
+from imaging_platform.db.models import Base, Study
+from imaging_platform.db.repo import get_cursor, list_studies
+from imaging_platform.models.classifier import Finding
+from imaging_platform.worker.main import run_once
+from imaging_platform.worker.pipeline import process_study, to_display_image
 
 
 class FakeClassifier:
@@ -61,7 +61,7 @@ def session_factory(engine):
 
 
 def test_to_display_image_handles_ct_window():
-    from nexvia_imaging.data.make_dicom import generate_ct_series
+    from imaging_platform.data.make_dicom import generate_ct_series
 
     dataset = generate_ct_series(0, slices=3)[1]
     image = to_display_image(dataset)
@@ -149,7 +149,7 @@ class FakeCTClient:
 
 
 def test_ct_study_adds_segmentation(tmp_path, session_factory):
-    from nexvia_imaging.data.make_dicom import generate_ct_series
+    from imaging_platform.data.make_dicom import generate_ct_series
 
     datasets = generate_ct_series(0, slices=3)
     client = FakeCTClient(datasets)
@@ -172,7 +172,7 @@ class EmptySegmenter(FakeSegmenter):
 
 
 def test_ct_without_a_mask_has_no_segmentation(tmp_path, session_factory):
-    from nexvia_imaging.data.make_dicom import generate_ct_series
+    from imaging_platform.data.make_dicom import generate_ct_series
 
     datasets = generate_ct_series(1, slices=3)
     client = FakeCTClient(datasets)

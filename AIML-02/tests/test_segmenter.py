@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from nexvia_imaging.models.segmenter import SpleenSegmenter
+from imaging_platform.models.segmenter import SpleenSegmenter
 
 ARTIFACT_DIR = Path("artifacts/demo")
 
@@ -17,7 +17,7 @@ def segmenter():
 
 
 def test_segments_demo_ct_volume(segmenter):
-    from nexvia_imaging.data.make_dicom import generate_ct_series
+    from imaging_platform.data.make_dicom import generate_ct_series
 
     series = generate_ct_series(0, slices=20)
     volume = np.stack(

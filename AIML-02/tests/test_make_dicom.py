@@ -1,6 +1,6 @@
 import pytest
 
-from nexvia_imaging.data.make_dicom import (
+from imaging_platform.data.make_dicom import (
     CR_IMAGE_STORAGE,
     CT_IMAGE_STORAGE,
     generate_cr_study,

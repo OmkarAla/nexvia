@@ -1,4 +1,4 @@
-# Reflection - AIML-01 (Nexvia Fraud)
+# Reflection - AIML-01 (Fraud Platform)
 
 ## Name and role
 
@@ -8,7 +8,7 @@
 
 ## What I built
 
-- `src/nexvia_fraud/data/generate_demo.py` and `data/load_ieee.py` - deterministic synthetic data and the IEEE-CIS schema adapter.
+- `src/fraud_platform/data/generate_demo.py` and `data/load_ieee.py` - deterministic synthetic data and the IEEE-CIS schema adapter.
 - `features/service.py` and `feature_repo/` - 13 point-in-time features, Feast historical retrieval, transaction-keyed online serving, parity tests.
 - `models/train.py`, `models/train_ieee.py`, `models/gnn.py`, `models/blend.py` - XGBoost, heterogeneous GraphSAGE, and the logistic blend.
 - `streaming/` - Kafka producer and at-least-once consumer with idempotent writes.

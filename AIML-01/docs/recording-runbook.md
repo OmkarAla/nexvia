@@ -5,14 +5,14 @@ Target: one 5–8 minute narrated screen recording of AIML-01. Do not commit the
 ## 1. Reset and start the API (Terminal 1)
 
 ```powershell
-cd D:\nexvia\AIML-01
+cd AIML-01
 python -m pip install -e ".[dev,gnn]"
 Remove-Item data\dev.db -ErrorAction SilentlyContinue
 $env:DATABASE_URL = "sqlite:///./data/dev.db"
 python scripts/seed.py --limit 600
 $env:DRIFT_SHARE_THRESHOLD = "0.3"
 python scripts/drift_job.py --once
-python -m uvicorn nexvia_fraud.api.app:app --host 127.0.0.1 --port 8000
+python -m uvicorn fraud_platform.api.app:app --host 127.0.0.1 --port 8000
 ```
 
 Wait for `Application startup complete`. Then verify in another terminal:
@@ -28,7 +28,7 @@ You should see `model_version: demo-002-feast`, roughly 30 open alerts, and a dr
 ## 2. Start the dashboard (Terminal 2)
 
 ```powershell
-cd D:\nexvia\AIML-01\dashboard
+cd AIML-01\dashboard
 npm install
 npm run dev
 ```

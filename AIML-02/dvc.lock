@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   demo_dicom:
-    cmd: python -m nexvia_imaging.data.make_dicom --out data/generated --seed 7
+    cmd: python -m imaging_platform.data.make_dicom --out data/generated --seed 7
     params:
       params.yaml:
         seed: 7

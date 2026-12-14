@@ -74,7 +74,7 @@ jobs:
       - name: Integration tests
         env:
           KAFKA_BOOTSTRAP: localhost:9094
-          DATABASE_URL: postgresql+psycopg://nexvia:nexvia@localhost:5432/nexvia
+          DATABASE_URL: postgresql+psycopg://app:app@localhost:5432/app
         run: |
           docker compose up -d postgres
           python -m pytest -m integration -q

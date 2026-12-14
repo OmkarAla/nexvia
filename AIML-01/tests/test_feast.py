@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from nexvia_fraud.features.service import FeatureService
+from fraud_platform.features.service import FeatureService
 
 feast = pytest.importorskip("feast")
 from feast import FeatureStore  # noqa: E402
@@ -23,7 +23,7 @@ def feast_repo(tmp_path_factory):
     (root / "feature_store.yaml").write_text(
         yaml.safe_dump(
             {
-                "project": "nexvia_test",
+                "project": "fraud_test",
                 "registry": str(root / "registry.db"),
                 "provider": "local",
                 "offline_store": {"type": "file"},

@@ -1,5 +1,5 @@
-from nexvia_fraud.audit.chain import append_audit, verify_audit
-from nexvia_fraud.db.models import AuditLog
+from fraud_platform.audit.chain import append_audit, verify_audit
+from fraud_platform.db.models import AuditLog
 
 
 def test_empty_chain_is_valid(session):
@@ -26,7 +26,7 @@ def test_tamper_is_detected(session):
 
 
 def test_head_tracks_tail(session):
-    from nexvia_fraud.db.models import AuditHead
+    from fraud_platform.db.models import AuditHead
 
     append_audit(session, {"action": "open", "id": 1})
     last = append_audit(session, {"action": "close", "id": 1})

@@ -1,4 +1,4 @@
-# Reflection - AIML-02 (Nexvia Imaging)
+# Reflection - AIML-02 (Imaging Platform)
 
 ## Name and role
 

@@ -5,11 +5,11 @@ resources:
   - ../../base
 
 images:
-  - name: nexvia-fraud
-    newName: nexvia-fraud
+  - name: fraud-platform
+    newName: fraud-platform
     newTag: dev
-  - name: nexvia-fraud-dashboard
-    newName: nexvia-fraud-dashboard
+  - name: fraud-review-dashboard
+    newName: fraud-review-dashboard
     newTag: dev
 
 patches:
