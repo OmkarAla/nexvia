@@ -64,9 +64,17 @@ running. Shut down or sleep the PC and the links stop.
 ## Oracle Cloud Always Free (requires a credit/debit card)
 
 Oracle's Always Free Ampere A1 allowance is **2 OCPU / 12 GB RAM** and **200 GB** of block
-storage as of late 2026 (older guides say 4 OCPU / 24 GB; that changed in June 2026). A
-credit or debit card is required for identity verification. Capacity can be tight; try
-another availability domain or region if you get "out of capacity".
+storage as of late 2026 (older guides say 4 OCPU / 24 GB; that changed in June 2026).
+Capacity can be tight; try another availability domain or region if you get "out of
+capacity".
+
+**Card requirement:** Oracle accepts a credit card or a debit card that works like a
+credit card — a major logo (Visa, Mastercard, Amex, Discover) and **no PIN required for
+the transaction**. It rejects PIN-only debit cards, prepaid cards, virtual cards, and
+single-use cards. The card is only for identity verification: Oracle may place a temporary
+authorization hold (around US$1), which the bank usually reverses in 3–5 days. Make sure
+your bank has online/international transactions enabled for the card, and use a card in
+your own name. You do **not** need to upgrade to Pay As You Go inside the free tier.
 
 ### 1. Create the instance
 
