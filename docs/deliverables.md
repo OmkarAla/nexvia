@@ -70,8 +70,8 @@ Two end-to-end machine learning systems built during a project-based internship:
 | XGBoost fraud (real-data) | IEEE-CIS, 30,000-row sample, 386 features | PR-AUC 0.455, ROC-AUC 0.855 |
 | XGBoost fraud (demo) | Committed synthetic demo data | PR-AUC 0.740 |
 
-The live demos use synthetic inputs (fraud transactions and DICOM studies) so the repository runs
-offline without redistributing Kaggle or patient data. No dataset is committed.
+Fraud defaults to a synthetic demo; its real-data overlay uses the local IEEE-CIS sample. Imaging uses
+six de-identified, held-out NIH ChestX-ray14 studies (CC0-1.0). No Kaggle competition data is committed.
 
 ## Metrics
 
@@ -92,6 +92,5 @@ rows, patient-level split.
   EDA covers the full set.
 - Feast serving is transaction-keyed, exact for replay; a streaming writer for card
   state is the production next step.
-- The 3D U-Net is MSD-only (Dice 0.922); the synthetic demo phantom is out of
-  distribution, so empty masks are suppressed.
+- The 3D U-Net is MSD-only (Dice 0.922); a CT segmentation path is covered by tests and the model card but is not part of the CR-only live demo.
 - Cornerstone3D falls back to a server-rendered slice in this environment.

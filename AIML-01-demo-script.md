@@ -5,7 +5,7 @@
 **Target length:** 6–7 minutes
 **Format:** 1080p, 30 fps, narrated. Do not show terminals, `.env`, or tokens.
 
-The stack is already running: a populated case queue (the view caps at 100 shown), one drift report at 46.2%, and one open retraining request.
+The stack is already running: the real IEEE-CIS sample, a populated case queue (the view caps at 100 shown), a drift report at 56.2%, and one open retraining request.
 
 ---
 
@@ -27,7 +27,7 @@ The stack is already running: a populated case queue (the view caps at 100 shown
 
 **Say:**
 
-> "This is AIML-01, Fraud Platform: a real-time transaction fraud platform. A producer replays a transaction stream into Kafka, a consumer scores each transaction with XGBoost and a GraphSAGE graph model, and alerts land in Postgres. Analysts review them here. Everything is synthetic demo data — this is not a production fraud engine."
+> "This is AIML-01, Fraud Platform: a real-time transaction fraud platform. A producer replays a real IEEE-CIS sample into Kafka, a consumer scores each transaction with a 386-feature XGBoost model, and alerts land in Postgres. Analysts review them here. This is anonymized competition data, not a production fraud engine; the repository also includes a GraphSAGE blend demonstrated on the synthetic dataset."
 
 > "The stack is Kafka, FastAPI, PostgreSQL, React, Feast for feature definitions, MLflow for experiment tracking, Evidently for drift, and Kustomize manifests for Kubernetes."
 
@@ -51,7 +51,7 @@ The stack is already running: a populated case queue (the view caps at 100 shown
 
 **Say:**
 
-> "This is the live feed of scored transactions. The score column is right-aligned now. The small B marker means the final score came from the blended XGBoost plus graph model; without it, the card had no graph embedding and we fell back to XGBoost only."
+> "This is the live feed of scored transactions. These scores come from the 386-feature XGBoost model. The repository also has a GraphSAGE blend, shown in the synthetic demo; this live mode uses the real IEEE features."
 
 > "Scores are probabilities, not calibrated risk yet — that's a documented limitation."
 
@@ -59,15 +59,15 @@ The stack is already running: a populated case queue (the view caps at 100 shown
 
 ## 1:55–3:15 — Case detail and SHAP
 
-**Do:** click **Case queue**, then a high-score alert (for example `txn-002994`, about 97.9%).
+**Do:** click **Case queue**, then a high-score alert (for example `ieee-3118593`, about 93.3%).
 
 **Say:**
 
-> "This is a very high-score case. The amount, card, prior cases, and the model path are shown at the top. Mode is **blended**, and the GNN score is about 98%, so both models agree."
+> "This is a very high-score real transaction. The amount, card, prior cases, and the model path are shown at the top. Mode is **XGB only**; the real-data model uses 386 features."
 
-> "Below is the explanation. These are TreeSHAP contributions in log-odds space. `addr change` adds about 1.24, `addr share count` adds about 0.71, and `device share count` adds about 0.23 — the card is suddenly using a shared address and device. Negative bars, like email change, push the score down."
+> "Below is the explanation. These are TreeSHAP contributions in log-odds space. `C1` adds about 0.98, `V201` about 0.77, and `V258` about 0.68; `addr1` pushes the score down by about 0.62. These are the real IEEE features driving the score."
 
-> "SHAP explains the XGBoost component only. The graph model changes the final probability; it is not part of this attribution."
+> "SHAP explains the XGBoost model only. In the synthetic mode the GraphSAGE blend changes the final probability; it is not part of this attribution."
 
 ---
 
@@ -77,7 +77,7 @@ The stack is already running: a populated case queue (the view caps at 100 shown
 
 Reason to type:
 
-> `matches a known fraud ring — shared address and device`
+> `High-risk real transaction: strong C1/V201/V258 contributions and an address change`
 
 **Say:**
 
@@ -91,7 +91,7 @@ Reason to type:
 
 **Say:**
 
-> "This page is Evidently drift monitoring. About 46% of the features have shifted relative to the training reference — mainly amount and share-count features. The training run wrote the reference distribution, and this report compares it with the last 500 scored transactions."
+> "This page is Evidently drift monitoring. About 56% of the features have shifted relative to the training reference. The training run wrote the reference distribution, and this report compares it with the last 500 scored transactions."
 
 > "A breach above the threshold creates exactly one open retraining request. It does not retrain automatically — a human approves or rejects it. I'll approve it here."
 
@@ -115,9 +115,9 @@ Reason to type:
 
 **Say:**
 
-> "Results: PR-AUC 0.740 for XGBoost, 0.805 for the graph model, and 0.839 blended. Latency is p50 about 19 ms and p99 about 26 ms on CPU at the demo rate."
+> "Real-data results: PR-AUC 0.455 and ROC-AUC 0.855 for the 386-feature XGBoost model on a 30,000-row IEEE-CIS sample. The synthetic demo also reports XGBoost 0.740, GNN 0.805, and blended 0.839; its latency was p50 19 ms and p99 26 ms on CPU."
 
-> "Limitations are documented: synthetic data, a single Kafka broker, Feast serving is transaction-keyed with an in-process fallback for unknown events, and the audit chain is not externally anchored. The point of the project is the seams — idempotency, point-in-time features, drift, and audit — not a production claim."
+> "Limitations are documented: a 30k-row sample of the real IEEE-CIS competition data, a single Kafka broker, Feast serving is transaction-keyed with an in-process fallback for unknown events, and the audit chain is not externally anchored. The point of the project is the seams — idempotency, point-in-time features, drift, and audit — not a production claim."
 
 ---
 

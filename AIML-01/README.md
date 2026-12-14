@@ -2,13 +2,13 @@
 
 Real-time transaction fraud scoring. Project-based internship deliverable (fraud detection vertical).
 
-The live demo runs on a committed synthetic 5,000-row dataset so the repository works offline. A separate XGBoost model is trained and evaluated on a 30,000-row sample of **IEEE-CIS** (run `ieee-raw-001`: PR-AUC 0.455, ROC-AUC 0.855); the IEEE data is not redistributed. See `artifacts/ieee/metrics.json` and `reports/ieee_eda.md`.
+The default Compose stack runs on a committed synthetic 5,000-row dataset so a clean clone works offline. The real-data overlay (`docker-compose.ieee.yml`) runs the same UI on a 30,000-row sample of **IEEE-CIS** with the 386-feature XGBoost model (run `ieee-raw-001`: PR-AUC 0.455, ROC-AUC 0.855); the IEEE data is not redistributed. The GraphSAGE blend is demonstrated in the synthetic mode.
 
 [![Fraud CI](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml/badge.svg?branch=main)](https://github.com/OmkarAla/nexvia/actions/workflows/fraud-ci.yml)
 
 A replayed Kafka stream, an XGBoost scorer with a GraphSAGE blend and TreeSHAP explanations, a Feast feature store, and an analyst case-review dashboard.
 
-> **Education project.** Synthetic demo data only. Not a production fraud engine, and not a substitute for one.
+> **Education project.** Synthetic demo data by default; the real-data overlay uses an anonymized IEEE-CIS sample. Not a production fraud engine, and not a substitute for one.
 
 ---
 
@@ -85,6 +85,15 @@ docker compose up --build
 
 The `seed` service loads 600 demo transactions and creates alerts, so the queue is populated even before the producer starts. The producer then replays the stream at 2 transactions/second.
 
+Real IEEE-CIS mode (requires local data, not committed):
+
+```bash
+python scripts/build_ieee_real_demo.py
+docker compose -f docker-compose.yml -f docker-compose.ieee.yml up -d --build
+```
+
+This seeds 2,000 real IEEE-CIS rows and uses the 386-feature model `ieee-raw-001`.
+
 ### Without Docker
 
 ```bash
@@ -107,7 +116,7 @@ Kafka and the consumer require Docker Compose; the API, scorer, and dashboard do
 
 ## Demo script (5 minutes)
 
-1. Open the dashboard. Point out the banner: synthetic demo, not a production engine.
+1. Open the dashboard. Point out the banner: IEEE-CIS sample in real mode, synthetic in the default mode; not a production engine.
 2. **Live feed** - transactions arriving from the producer, with scores.
 3. **Case queue** - filter by minimum score. Pick an alert with a high score.
 4. **Case detail** - amount, card, prior cases, and the SHAP bars showing which features pushed the score up or down.
@@ -176,7 +185,7 @@ Transaction-level comparison on the same test rows (999 of 1,000 rows have a GNN
 
 The blender is fit on the validation window (`coef ~= [0.91, 1.43]`, intercept ~= -3.96). Cards missing from the GNN score table fall back to `mode="xgb_only"`; the dashboard shows which path ran. SHAP still explains only the XGBoost component.
 
-Optional real-data check: IEEE-CIS fraud detection, a 30,000-row sample of 590,540 (21k / 3k / 6k time-ordered split, 386 features). Run ID `ieee-raw-001`:
+Real-data mode (IEEE-CIS): the live overlay scores the 30,000-row sample of 590,540 (21k / 3k / 6k time-ordered split, 386 features) with run `ieee-raw-001`:
 
 | Metric | Value |
 |---|---|
@@ -187,7 +196,7 @@ Optional real-data check: IEEE-CIS fraud detection, a 30,000-row sample of 590,5
 | Precision @ 100 | 0.73 |
 | Test prevalence | 0.036 |
 
-The demo model is trained on **synthetic data with injected fraud rings, entity evasion, shared-device false positives, and 1% label noise** - not on real transactions. The IEEE-CIS numbers come from a user-supplied Kaggle download and are not redistributed.
+The default demo model is trained on **synthetic data with injected fraud rings, entity evasion, shared-device false positives, and 1% label noise**. The real-data overlay uses the 386-feature IEEE-CIS model; the IEEE data comes from a user-supplied Kaggle download and is not redistributed.
 
 ## Latency
 

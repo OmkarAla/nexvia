@@ -14,6 +14,16 @@ logger = logging.getLogger(__name__)
 
 def build_feature_provider(settings: Settings, frame: pd.DataFrame):
     local = FeatureService.from_dataframe(frame)
+    if settings.feature_backend == "ieee":
+        try:
+            from fraud_platform.features.ieee_service import IeeeFeatureService
+
+            return IeeeFeatureService(settings.ieee_features_path, fallback=local)
+        except Exception:  # noqa: BLE001 - fall back to the local provider if data is missing
+            logger.warning(
+                "IEEE feature table unavailable; using in-process features", exc_info=True
+            )
+            return local
     if settings.feature_backend != "feast":
         return local
 

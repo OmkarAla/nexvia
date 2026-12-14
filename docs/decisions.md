@@ -103,7 +103,7 @@ service configuration.
 
 ## ADR-008: Orthanc as the DICOM source of truth
 
-**Decision:** Upload synthetic studies to Orthanc and have the worker fetch them over
+**Decision:** Upload studies (six real held-out NIH chest X-rays in the demo; synthetic generator for tests) to Orthanc and have the worker fetch them over
 DICOMweb. Keep results and decisions in Postgres.
 
 **Why:** DICOM should be handled by a DICOM server, not by the application database.

@@ -1,6 +1,6 @@
 # Data setup
 
-Models are trained on public research datasets: **NIH ChestX-ray14** (5,606-image official sample), **MSD Task 09 Spleen**, and **IEEE-CIS** (30,000-row sample). The live demos use synthetic inputs so the repository runs offline without redistributing restricted or patient data. **No dataset is committed or redistributed.**
+Models are trained on public research datasets: **NIH ChestX-ray14** (5,606-image official sample), **MSD Task 09 Spleen**, and **IEEE-CIS** (30,000-row sample). Fraud defaults to a synthetic demo and has a real IEEE-CIS overlay; imaging uses six de-identified, held-out NIH studies (CC0-1.0). **No Kaggle competition dataset is redistributed.**
 
 ## Kaggle token
 
@@ -42,6 +42,17 @@ make train
 make gnn
 ```
 
+Real-data demo overlay:
+
+```bash
+# after placing raw_30k.parquet and transactions.parquet under data/ieee/
+python scripts/build_ieee_real_demo.py
+docker compose -f docker-compose.yml -f docker-compose.ieee.yml up -d --build
+```
+
+This uses the 386-feature model `artifacts/ieee` and the 30,000-row IEEE-CIS sample; the data stays
+local and is never committed.
+
 ## Imaging — NIH ChestX-ray14 and MSD Spleen
 
 - **NIH ChestX-ray14** — Kaggle mirror `nih-chest-xrays/data` (~42 GB). For Colab, stream a fixed subset from the HuggingFace mirror instead of downloading the full archive.
@@ -52,7 +63,17 @@ make gnn
 kaggle datasets files -d nih-chest-xrays/data
 ```
 
-The imaging vertical slice uses the committed synthetic studies (`AIML-02/data/demo/`), so Orthanc and the viewer work offline.
+The imaging demo uses six de-identified, held-out NIH ChestX-ray14 test studies committed under
+`AIML-02/data/demo/` (CC0-1.0), so Orthanc and the viewer work offline. To rebuild them from the
+Kaggle sample:
+
+```bash
+kaggle datasets download -d nih-chest-xrays/sample -p AIML-02/data/nih --unzip
+python AIML-02/scripts/import_nih_demo.py
+```
+
+The 1.8 GB source sample stays under the gitignored `AIML-02/data/nih/`; only the six derived DICOM
+studies are committed.
 
 ## Colab
 

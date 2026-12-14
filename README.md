@@ -10,7 +10,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 | [`AIML-01/`](AIML-01/) | Fraud detection | Fraud Platform - real-time transaction scoring and case review | **Built** |
 | [`AIML-02/`](AIML-02/) | Medical imaging | Imaging Platform - DICOM review with AI findings and audit | **Built** |
 
-> Both are education projects. The fraud system runs on synthetic data; the imaging system uses public research datasets with an explicit "not for clinical use" notice.
+> Both are education projects. Fraud defaults to a synthetic demo with a real IEEE-CIS overlay; imaging uses six de-identified held-out NIH ChestX-ray14 studies. Neither is a clinical or production system.
 
 ## Repository layout
 
@@ -67,7 +67,7 @@ More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/s
 ## What is demonstrated
 
 - **Streaming correctness:** at-least-once Kafka delivery, idempotent writes, fail-fast consumer.
-- **Real-data training:** DenseNet-121 on NIH ChestX-ray14 (AUROC 0.775), 3D U-Net on MSD Spleen (Dice 0.922), and an XGBoost model on a 30k-row IEEE-CIS sample (PR-AUC 0.455); the offline demo inputs are synthetic.
+- **Real-data training:** DenseNet-121 on NIH ChestX-ray14 (AUROC 0.775), 3D U-Net on MSD Spleen (Dice 0.922), and an XGBoost model on a 30k-row IEEE-CIS sample (PR-AUC 0.455). The fraud demo has a real IEEE-CIS overlay; the imaging demo uses six held-out NIH studies.
 - **Point-in-time features:** strictly-before event semantics, tested for leakage.
 - **Imbalance-aware ML:** PR-AUC, precision/recall at a fixed FPR, precision@100, calibration caveats.
 - **Graph learning:** heterogeneous GraphSAGE with a pre-test-graph evaluation to avoid future edges.
@@ -114,7 +114,7 @@ history remains inspectable alongside the imaging project.
 
 ## Data and ethics
 
-No Kaggle or medical data is redistributed. Demo fraud data is generated deterministically by `AIML-01/src/fraud_platform/data/generate_demo.py`. The imaging project uses public research datasets under their licenses and carries a prominent non-clinical-use notice.
+No Kaggle competition data or patient records are redistributed. The default fraud demo uses deterministic synthetic data from `AIML-01/src/fraud_platform/data/generate_demo.py`; the real-data overlay uses a local IEEE-CIS download. The imaging demo includes six de-identified, held-out NIH ChestX-ray14 samples (CC0-1.0) and carries a prominent non-clinical-use notice.
 
 ## Repository conventions
 

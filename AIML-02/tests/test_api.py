@@ -100,7 +100,8 @@ def test_demo_index_and_rendered_preview(tmp_path):
 
     with TestClient(app) as test_client:
         studies = test_client.get("/demo/studies").json()["studies"]
-        assert len(studies) == 7
+        assert len(studies) == 6
+        assert studies[0]["description"].startswith("NIH ChestX-ray14")
         study_uid = studies[0]["study_uid"]
         preview = test_client.get(f"/studies/{study_uid}/preview")
         assert preview.status_code == 200

@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    DICOM[synthetic DICOM<br/>CR + CT] -->|upload| O[(Orthanc<br/>DICOMweb)]
+    DICOM[NIH ChestX-ray14<br/>6 real CR] -->|upload| O[(Orthanc<br/>DICOMweb)]
     O -->|stable-studies| W[worker<br/>poll + idempotent]
     W --> M[DenseNet-121<br/>14 findings]
     M --> G[Grad-CAM<br/>top-2 overlays]

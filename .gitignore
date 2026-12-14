@@ -31,6 +31,7 @@ Thumbs.db
 dvc-storage/
 
 # Local scratch
+AIML-02/data/nih/
 docs/superpowers/
 NEXT_SESSION.md
 recordings/

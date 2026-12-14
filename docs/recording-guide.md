@@ -50,7 +50,7 @@ take is usable the first time.
 ## Editing
 
 - Trim silence and mistakes; keep the story, not every click.
-- Add a 3-second title card with the project name and "synthetic demo".
+- Add a 3-second title card with the project name and "real-data demo".
 - Export 1080p MP4 (H.264, AAC).
 - Target length: fraud 6-7 minutes, imaging 5-6 minutes.
 

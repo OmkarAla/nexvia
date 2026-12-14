@@ -1,55 +1,54 @@
 {
-  "synthetic": true,
-  "seed": 7,
+  "synthetic": false,
+  "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patients",
   "studies": [
     {
-      "study_uid": "2.25.335859628885313738960916513112685690606",
+      "study_uid": "2.25.82505538046331164461548998824457063837",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 00",
+      "description": "NIH ChestX-ray14 - Effusion + Infiltration",
       "n_instances": 1,
-      "path": "cr/study-00"
+      "path": "cr/study-00",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     },
     {
-      "study_uid": "2.25.303868612198942085437985270625235096205",
+      "study_uid": "2.25.250200488065454763158048874738445736197",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 01",
+      "description": "NIH ChestX-ray14 - Atelectasis + Infiltration",
       "n_instances": 1,
-      "path": "cr/study-01"
+      "path": "cr/study-01",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     },
     {
-      "study_uid": "2.25.187916226661696065911931163806683798373",
+      "study_uid": "2.25.125292662445470875320244778642421321070",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 02",
+      "description": "NIH ChestX-ray14 - Cardiomegaly + Infiltration",
       "n_instances": 1,
-      "path": "cr/study-02"
+      "path": "cr/study-02",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     },
     {
-      "study_uid": "2.25.206552617207319211314320581687531013192",
+      "study_uid": "2.25.56629726266168271919284896033420462096",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 03",
+      "description": "NIH ChestX-ray14 - Nodule",
       "n_instances": 1,
-      "path": "cr/study-03"
+      "path": "cr/study-03",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     },
     {
-      "study_uid": "2.25.67235379077497443059482526338441886646",
+      "study_uid": "2.25.23161790663103991886309524645160928109",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 04",
+      "description": "NIH ChestX-ray14 - Mass + Pneumothorax",
       "n_instances": 1,
-      "path": "cr/study-04"
+      "path": "cr/study-04",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     },
     {
-      "study_uid": "2.25.310394080467028405176490970223295186570",
+      "study_uid": "2.25.35944093491652451960280908112472098981",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 05",
+      "description": "NIH ChestX-ray14 - Edema",
       "n_instances": 1,
-      "path": "cr/study-05"
-    },
-    {
-      "study_uid": "2.25.225501496148684867950998768610411072275",
-      "modality": "CT",
-      "description": "SYNTHETIC ABDOMEN - EDUCATION ONLY - 00",
-      "n_instances": 20,
-      "path": "ct/study-00"
+      "path": "cr/study-05",
+      "source": "NIH ChestX-ray14 sample (CC0-1.0), held-out test patient"
     }
   ]
 }

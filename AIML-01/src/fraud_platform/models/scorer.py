@@ -82,7 +82,7 @@ class Scorer:
             [[self._sanitize(features.get(name, 0.0)) for name in self.feature_names]],
             dtype=np.float32,
         )
-        matrix = xgb.DMatrix(values)
+        matrix = xgb.DMatrix(values, feature_names=self.feature_names)
         iteration_range = self._iteration_range()
         probability = float(self._booster.predict(matrix, iteration_range=iteration_range)[0])
         contributions = self._booster.predict(

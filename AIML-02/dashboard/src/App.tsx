@@ -187,7 +187,7 @@ export default function App() {
       </main>
 
       <footer className="muted small">
-        Synthetic demo data. Decisions are written to a hash-chained audit log.
+        NIH ChestX-ray14 sample (CC0-1.0). Decisions are written to a hash-chained audit log.
       </footer>
     </div>
   );

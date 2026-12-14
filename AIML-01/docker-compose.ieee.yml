@@ -1,0 +1,50 @@
+# Real-data overlay for the fraud stack. Requires local (non-committed) IEEE-CIS data:
+#   data/ieee/transactions_ieee_demo.csv
+#   data/ieee/features_30k.parquet
+#   artifacts/ieee/
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.ieee.yml up -d --build
+
+services:
+  seed:
+    command: python scripts/seed.py --limit 2000
+    environment:
+      MODEL_DIR: artifacts/ieee
+      DEMO_DATA_PATH: data/ieee/transactions_ieee_demo.csv
+      FEATURE_BACKEND: ieee
+    volumes:
+      - ./data/ieee:/app/data/ieee:ro
+      - ./artifacts/ieee:/app/artifacts/ieee:ro
+
+  api:
+    environment:
+      MODEL_DIR: artifacts/ieee
+      DEMO_DATA_PATH: data/ieee/transactions_ieee_demo.csv
+      FEATURE_BACKEND: ieee
+    volumes:
+      - feast-data:/app/data/feast
+      - ./data/ieee:/app/data/ieee:ro
+      - ./artifacts/ieee:/app/artifacts/ieee:ro
+
+  consumer:
+    environment:
+      MODEL_DIR: artifacts/ieee
+      DEMO_DATA_PATH: data/ieee/transactions_ieee_demo.csv
+      FEATURE_BACKEND: ieee
+    volumes:
+      - feast-data:/app/data/feast
+      - ./data/ieee:/app/data/ieee:ro
+      - ./artifacts/ieee:/app/artifacts/ieee:ro
+
+  producer:
+    environment:
+      DEMO_DATA_PATH: data/ieee/transactions_ieee_demo.csv
+    volumes:
+      - ./data/ieee:/app/data/ieee:ro
+
+  drift-monitor:
+    environment:
+      DRIFT_REFERENCE_PATH: artifacts/ieee/reference_features.parquet
+    volumes:
+      - ./artifacts/ieee:/app/artifacts/ieee:ro

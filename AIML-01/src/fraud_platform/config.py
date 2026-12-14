@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     drift_interval_seconds: int = 60
     drift_reference_path: str = "artifacts/demo/reference_features.parquet"
     feature_backend: str = "local"
+    ieee_features_path: str = "data/ieee/features_30k.parquet"
     feast_repo_path: str = "feature_repo"
 
 

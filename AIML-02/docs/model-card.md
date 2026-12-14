@@ -57,4 +57,4 @@ Education and research demonstration of a DICOM → model → review pipeline on
 
 ## Limitations
 
-Single dataset, sample subset, noisy labels, no external validation, no demographic bias analysis (NIH metadata is incomplete), no calibration, and a synthetic demo DICOM generator that is not representative of scanner variation.
+Single dataset, sample subset, noisy labels, no external validation, no demographic bias analysis (NIH metadata is incomplete), no calibration, and a small six-study demo set that is not representative of scanner variation.

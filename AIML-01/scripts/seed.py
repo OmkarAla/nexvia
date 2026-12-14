@@ -25,7 +25,14 @@ def main() -> None:
     session_factory = make_session_factory(engine)
 
     frame = pd.read_csv(settings.demo_data_path)
-    features = FeatureService.from_dataframe(frame)
+    if settings.feature_backend == "ieee":
+        from fraud_platform.features.ieee_service import IeeeFeatureService
+
+        features = IeeeFeatureService(
+            settings.ieee_features_path, fallback=FeatureService.from_dataframe(frame)
+        )
+    else:
+        features = FeatureService.from_dataframe(frame)
     scorer = Scorer.load(settings.model_dir)
 
     seeded = 0

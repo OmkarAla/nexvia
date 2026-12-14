@@ -16,7 +16,7 @@ Base URL `http://localhost:8001`. Interactive docs at `/docs`.
     {
       "id": "1.2.826...",
       "modality": "CR",
-      "description": "SYNTHETIC CHEST - EDUCATION ONLY - 00",
+      "description": "NIH ChestX-ray14 - Effusion + Infiltration",
       "n_instances": 1,
       "status": "analyzed",
       "findings": [

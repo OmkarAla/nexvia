@@ -5,7 +5,7 @@
 **Target length:** 5–6 minutes
 **Format:** 1080p, 30 fps, narrated. Do not show terminals or tokens.
 
-The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
+The stack is already running: 6 real NIH ChestX-ray14 studies, all analyzed.
 
 ---
 
@@ -14,7 +14,7 @@ The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
 1. Open two browser tabs:
    - `http://localhost:5174`
    - `http://localhost:8001/audit`
-2. Refresh the dashboard. Confirm the study list shows **7 studies**.
+2. Refresh the dashboard. Confirm the study list shows **6 studies**.
 3. Hide bookmarks, 100% zoom, close other apps.
 4. Test audio, then start the take.
 
@@ -26,9 +26,9 @@ The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
 
 **Say:**
 
-> "This is AIML-02, Imaging Platform. A synthetic DICOM study is uploaded to Orthanc; a worker fetches it over DICOMweb, runs a DenseNet-121 classifier for 14 NIH findings, produces Grad-CAM overlays, and stores the result. A radiologist reviews it here and approves or rejects it. Every decision is audited."
+> "This is AIML-02, Imaging Platform. A de-identified NIH ChestX-ray14 study is uploaded to Orthanc; a worker fetches it over DICOMweb, runs a DenseNet-121 classifier for 14 NIH findings, produces Grad-CAM overlays, and stores the result. A radiologist reviews it here and approves or rejects it. Every decision is audited."
 
-> "This is education and research only — synthetic studies and a public research dataset, not a medical device. The banner stays visible on every page."
+> "This is education and research only — held-out public research data, not a medical device. The banner stays visible on every page."
 
 ---
 
@@ -38,17 +38,17 @@ The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
 
 **Say:**
 
-> "Seven studies: six chest X-rays and one CT abdomen series with 20 slices. Each shows modality, top finding, and status. Studies are processed once per StudyInstanceUID; the worker uses Orthanc's stable-study feed so it never analyzes a half-uploaded series."
+> "Six held-out NIH ChestX-ray14 test studies, de-identified and stored as DICOM. Each shows modality, top finding, and status. Studies are processed once per StudyInstanceUID; the worker uses Orthanc's stable-study feed so it never analyzes a half-uploaded series."
 
 ---
 
 ## 1:05–2:15 — Open a CR study and inspect findings
 
-**Do:** open **SYNTHETIC CHEST - EDUCATION ONLY - 05** (a CR study).
+**Do:** open **NIH ChestX-ray14 - Effusion + Infiltration** (the first study).
 
 **Say:**
 
-> "The viewer loads the DICOM pixels from Orthanc, and the AI panel returns 14 ranked findings. The top two here are Effusion at about 12% and Infiltration at about 10%."
+> "The viewer loads the DICOM pixels from Orthanc, and the AI panel returns 14 ranked findings. Here Infiltration leads at about 8.7%, followed by Nodule at about 3.7%."
 
 > "The model is DenseNet-121 fine-tuned on the official NIH ChestX-ray14 sample — 5,606 images with a patient-level split, mean AUROC 0.775 on the held-out patients."
 
@@ -74,7 +74,7 @@ The stack is already running: 7 studies (6 CR + 1 CT), all analyzed.
 
 Comment to type:
 
-> `no acute cardiopulmonary finding — synthetic demo review`
+> `no acute cardiopulmonary finding — held-out NIH sample review`
 
 **Say:**
 
@@ -92,15 +92,11 @@ Comment to type:
 
 ---
 
-## 3:55–4:40 — CT study and the segmentation caveat
-
-**Do:** open the **CT SYNTHETIC ABDOMEN** study.
+## 3:55–4:40 — 3D U-Net evidence (not in the CR-only live demo)
 
 **Say:**
 
-> "This is the 20-slice CT series. The viewer shows the middle slice and the classifier still ranks the 14 chest findings — the CT is a pipeline demonstration, not a chest diagnosis."
-
-> "The 3D U-Net spleen segmenter is trained and validated on MSD Task 09 with a Dice of 0.922. On this synthetic phantom, which is out of distribution, it correctly returns no mask, so the viewer hides the segmentation toggle rather than showing a fabricated result. That is deliberate and documented."
+> "The 3D U-Net spleen segmenter is trained and validated on the real MSD Task 09 dataset with a Dice of 0.922. The live demo uses only real NIH chest X-rays, so the CT segmentation path is covered by the model card and tests rather than a synthetic phantom."
 
 ---
 
@@ -118,7 +114,7 @@ Comment to type:
 
 **Say:**
 
-> "Limits are on the limitations page: one dataset, noisy NLP-mined labels, sample subset, no external validation, no demographic bias analysis, and the synthetic demo CT is out of distribution. The next steps are per-label threshold calibration and an external validation set."
+> "Limits are on the limitations page: one dataset, noisy NLP-mined labels, sample subset, no external validation, no demographic bias analysis, and the CT segmentation path is not part of the CR-only live demo. The next steps are per-label threshold calibration and an external validation set."
 
 > "That's the pipeline: DICOM in, findings and explanations out, a human decision, and an auditable record."
 
@@ -127,12 +123,11 @@ Comment to type:
 ## Click checklist
 
 1. Study list (default)
-2. CR study "SYNTHETIC CHEST - EDUCATION ONLY - 05"
+2. CR study "NIH ChestX-ray14 - Effusion + Infiltration"
 3. Grad-CAM on → off
 4. Comment → Approve
 5. `/audit` tab
-6. CT study
-7. End
+6. End
 
 ## If something goes wrong
 

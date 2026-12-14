@@ -124,7 +124,9 @@ export default function App() {
       </header>
 
       <div className="banner">
-        Demo system · synthetic data · not a production fraud engine
+        {health?.model_version?.startsWith("ieee")
+          ? "Demo system · IEEE-CIS sample · not a production fraud engine"
+          : "Demo system · synthetic data · not a production fraud engine"}
       </div>
 
       {error && <div className="error">{error}</div>}

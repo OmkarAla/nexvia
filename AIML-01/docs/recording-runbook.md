@@ -47,18 +47,18 @@ Open <http://localhost:5173>. The queue should populate within ~3 seconds. If po
 
 | Time | On screen | Say / do |
 |---|---|---|
-| 0:00 | Dashboard header | What it is: real-time fraud scoring + analyst review. Synthetic demo data, not production. |
-| 0:30 | Case queue | 30+ alerts from a replayed Kafka stream; scores above threshold create cases. |
-| 1:00 | **Live feed** tab | Scored transactions arriving; point out `B` markers from the blended model. |
-| 1:40 | **Case queue** | Filter min score; open the top alert (e.g. `txn-002994`). |
-| 2:10 | Case detail | Score, amount, card, prior cases, **mode: blended**, GNN score. |
-| 2:40 | SHAP bars | Explain positive contributions (address/device sharing) and that SHAP is XGBoost-only. |
-| 3:40 | Decision | Type a reason: "matches a known fraud ring"; click **Reject**. |
+| 0:00 | Dashboard header | What it is: real-time fraud scoring + analyst review. Real IEEE-CIS sample, not production. |
+| 0:30 | Case queue | 38+ alerts from the replayed IEEE-CIS stream; scores above threshold create cases. |
+| 1:00 | **Live feed** tab | Scored transactions arriving; scores come from the 386-feature XGBoost model (the synthetic mode has the blended GNN). |
+| 1:40 | **Case queue** | Filter min score; open the top alert (e.g. `ieee-3118593`). |
+| 2:10 | Case detail | Score, amount, card, prior cases, **mode: xgb_only**, 386 real IEEE features. |
+| 2:40 | SHAP bars | Explain positive contributions (e.g. C1, V201, V258) and that SHAP is XGBoost-only. |
+| 3:40 | Decision | Type a reason about the high-risk real transaction; click **Reject**. |
 | 4:10 | Status + audit | Status changes; audit hash appears. |
-| 4:30 | **Model health** | 46% drifted features, per-feature scores, one open retraining request. |
+| 4:30 | **Model health** | 56% drifted features, per-feature scores, one open retraining request. |
 | 5:20 | Request | Approve it; explain nothing retrains automatically — human gate. |
 | 5:50 | `/audit` tab | `valid: true`, chained entry with the decision payload. |
-| 6:20 | Close | Metrics: PR-AUC 0.740 / blended 0.839; p99 ~26 ms; limitations next. |
+| 6:20 | Close | Metrics: real PR-AUC 0.455 / ROC 0.855; synthetic blend 0.839; limitations next. |
 
 ## 5. Clean take
 

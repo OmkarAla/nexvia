@@ -4,7 +4,7 @@
 
 AI-assisted medical imaging review. Project-based internship deliverable (medical imaging vertical).
 
-The classifier is trained on the **NIH ChestX-ray14** official sample (5,606 images, mean AUROC 0.775) and the 3D U-Net on **MSD Task 09 Spleen** (Dice 0.922). The committed demo studies are synthetic DICOM inputs so the repository runs offline without redistributing patient data.
+The classifier is trained on the **NIH ChestX-ray14** official sample (5,606 images, mean AUROC 0.775) and the 3D U-Net on **MSD Task 09 Spleen** (Dice 0.922). The committed demo studies are six de-identified held-out **NIH ChestX-ray14** samples (CC0-1.0); a synthetic generator remains for tests.
 
 > **Education and research only. Not a medical device. Do not use for clinical decisions.**
 
@@ -14,7 +14,7 @@ DICOM → Orthanc → worker → DenseNet-121 + Grad-CAM → Postgres → FastAP
 
 | Piece | State |
 |---|---|
-| Synthetic DICOM generator (6 CR studies + 1 CT series) | done |
+| Real NIH ChestX-ray14 demo studies (6 CR, CC0-1.0) | done - held-out test patients, de-identified |
 | Orthanc + DICOMweb client + uploader | done |
 | DenseNet-121 training (NIH sample, Colab T4) | done - mean AUROC 0.775 |
 | Classifier + Grad-CAM serving | done |
@@ -23,15 +23,13 @@ DICOM → Orthanc → worker → DenseNet-121 + Grad-CAM → Postgres → FastAP
 | React + Cornerstone3D viewer | done |
 | 3D U-Net training (MSD spleen) | done — best validation Dice 0.922, 100 epochs, checkpoint committed |
 | DVC pipeline | done — `dvc.yaml`, `dvc.lock`, local remote |
-| CT segmentation inference | done — worker writes a mask overlay when the model finds a spleen |
+| CT segmentation inference | done — worker writes a mask overlay when it finds a spleen (tested; not in the CR-only live demo) |
 
 ## Screenshots
 
-| CR study with Grad-CAM | CT study |
+| CR study with Grad-CAM | CR study (no overlay) |
 |---|---|
-| ![CR overlay](docs/screenshots/imaging-cr-overlay.png) | ![CT overlay](docs/screenshots/imaging-ct-study.png) |
-
-![CR clean](docs/screenshots/imaging-cr-clean.png)
+| ![CR overlay](docs/screenshots/imaging-cr-overlay.png) | ![CR clean](docs/screenshots/imaging-cr-clean.png) |
 
 ## Run
 
@@ -43,7 +41,7 @@ docker compose up --build
 - API docs: <http://localhost:8001/docs>
 - Orthanc: <http://localhost:8042>
 
-The `seed` service uploads the committed synthetic studies; the worker analyzes them; the viewer lists them within a few seconds.
+The `seed` service uploads the committed NIH ChestX-ray14 studies; the worker analyzes them; the viewer lists them within a few seconds.
 
 Without Docker, for backend tests only:
 
@@ -93,7 +91,7 @@ Covered: DICOM tag correctness, deterministic UIDs, DICOMweb client parsing, wor
 
 ## Safety
 
-Every synthetic object is tagged `SYNTHETIC` / `EDUCATION ONLY`. Grad-CAM is labeled as model attention, not clinical evidence. Scores at the default 0.5 threshold are not calibrated; the UI ranks all findings and highlights the top two.
+The six CR demo studies are de-identified held-out **NIH ChestX-ray14** samples (CC0-1.0). The synthetic study generator remains for tests and tags its output `SYNTHETIC` / `EDUCATION ONLY`. Grad-CAM is labeled as model attention, not clinical evidence. Scores at the default 0.5 threshold are not calibrated; the UI ranks all findings and highlights the top two.
 
 ## Presentation
 
