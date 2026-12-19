@@ -25,7 +25,7 @@ jobs:
           cache: pip
           cache-dependency-path: AIML-02/pyproject.toml
       - name: Install CPU PyTorch
-        run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+        run: pip install "torch>=2.4,<2.16" "torchvision>=0.19,<0.30" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .

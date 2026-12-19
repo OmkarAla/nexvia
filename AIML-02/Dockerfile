@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.4" "torchvision>=0.19" \
+RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.4,<2.16" "torchvision>=0.19,<0.30" \
     && pip install .
 
 COPY scripts ./scripts
