@@ -17,7 +17,7 @@ Expected state for recording:
 - Case queue shows **100** open alerts (capped view), sorted by score
 - Top alert is **`ieee-3350298` at 97.6%**
 - One open retraining request
-- Latest drift report is just above 50% (about 53–56% depending on the minute)
+- Latest drift report is just above 50% (mid-50s, refreshing every minute)
 
 If the stack is already running, skip to step 2. If it stopped (for example after a reboot),
 start it from PowerShell:
@@ -79,7 +79,7 @@ Confirm the header reads `model ieee-raw-001`, the banner says "Demo system · I
 | 1:55 | **Case queue** | Open the top alert `ieee-3350298` (97.6%, $38.58, card-16746, `xgb only`). |
 | 2:25 | SHAP bars | C1 +0.88, V201 +0.79, V258 +0.78, addr1 −0.45; SHAP is XGBoost-only. |
 | 3:15 | Decision | Type reason → **Reject**; audit hash appears. |
-| 3:55 | **Model health** | Drift just over half (53–56%), per-feature table, one open retraining request → **Approve**. |
+| 3:55 | **Model health** | Drift just over half (mid-50s), per-feature table, one open retraining request → **Approve**. |
 | 5:05 | `/audit` tab | `valid: true`, entry with decision, reason, analyst `demo-analyst`. |
 | 5:40 | `/audit` tab | Real PR-AUC 0.455 / ROC-AUC 0.855; synthetic blend 0.839; limits. |
 

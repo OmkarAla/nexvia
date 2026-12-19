@@ -5,7 +5,7 @@
 **Target length:** 5–6 minutes for the full walkthrough; about 2½ minutes for the short take
 **Format:** 1080p, 30 fps, narrated. Do not show terminals, `.env`, or tokens.
 
-The stack is already running with the real IEEE-CIS sample (`ieee-raw-001`), a populated case queue (**100 shown**), an Evidently drift report that hovers just above 50% (around 53–56% depending on the latest refresh), and one open retraining request. The top alert is **`ieee-3350298` at 97.6%**.
+The stack is already running with the real IEEE-CIS sample (`ieee-raw-001`), a populated case queue (**100 shown**), an Evidently drift report that hovers just above 50% (currently mid-50s, refreshing every minute), and one open retraining request. The top alert is **`ieee-3350298` at 97.6%**.
 
 The producer replays the 30,000-row sample at 2 transactions per second and loops. The top score is stable (the remaining rows score lower) and the queue is capped at 100 rows, so **`ieee-3350298` stays at the top** while you record.
 
@@ -102,7 +102,7 @@ Reason to type:
 
 **Say:**
 
-> "This page is Evidently drift monitoring. Just over half the features have shifted relative to the training reference — the percentage refreshes about once a minute and currently reads around 53 to 56 percent. The training run wrote the reference distribution, and this report compares it with the last 500 scored transactions."
+> "This page is Evidently drift monitoring. Just over half the features have shifted relative to the training reference — the percentage refreshes about once a minute and currently reads in the mid-50s. The training run wrote the reference distribution, and this report compares it with the last 500 scored transactions."
 
 > "A breach above the 0.50 threshold creates exactly one open retraining request at a time. It does not retrain automatically — a human approves or rejects it. I'll approve it here."
 
