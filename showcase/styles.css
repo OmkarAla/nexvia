@@ -562,6 +562,86 @@ tbody td {
   line-height: 1.45;
 }
 
+.demos {
+  padding: 108px var(--pad) 112px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demos-head {
+  max-width: 820px;
+}
+
+.demos-lede {
+  max-width: 42rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 44px;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+}
+
+.demo-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.demo-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.demo-kicker {
+  color: var(--amber);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.demo-title {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 1.24rem;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.demo-card figcaption a {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(168, 230, 206, 0.45);
+  font-size: 12.5px;
+}
+
+.demo-card figcaption a:hover {
+  border-color: var(--paper);
+}
+
 .evidence {
   padding: 108px var(--pad) 110px;
   background: rgba(255, 255, 255, 0.018);
@@ -730,7 +810,8 @@ tbody td {
   }
 
   .project-body,
-  .evidence-grid {
+  .evidence-grid,
+  .demo-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 46px;
   }
@@ -795,11 +876,8 @@ tbody td {
     font-size: 12.5px;
   }
 
-  .project {
-    padding-top: 84px;
-    padding-bottom: 84px;
-  }
-
+  .project,
+  .demos,
   .evidence {
     padding-top: 84px;
     padding-bottom: 84px;

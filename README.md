@@ -6,6 +6,7 @@
 Two end-to-end machine learning systems built during a project-based internship: real-time fraud detection and AI-assisted medical imaging. Each project lives in its own folder with its own README, tests, and deliverables.
 
 **Static showcase:** <https://nexvia-showcase.vercel.app/> ([source](showcase/), snapshot — see [Static showcase](#static-showcase)).
+**Demo recordings:** [Fraud Platform](https://youtu.be/7WXZmkZGT8g) · [Imaging Platform](https://youtu.be/J_oCaZl245M) (see [Demo recordings](#demo-recordings)).
 
 | Folder | Domain | Project | Status |
 |---|---|---|---|
@@ -65,6 +66,18 @@ Full details, metrics, architecture diagrams, and limitations are in [`AIML-01/R
 | ![Fraud case](AIML-01/docs/screenshots/fraud-case-detail.png) | ![Imaging viewer](AIML-02/docs/screenshots/imaging-cr-clean.png) |
 
 More: [`AIML-01/docs/screenshots`](AIML-01/docs/screenshots) · [`AIML-02/docs/screenshots`](AIML-02/docs/screenshots)
+
+## Demo recordings
+
+| Project | Recording | Length |
+|---|---|---|
+| Fraud Platform | [Watch on YouTube](https://youtu.be/7WXZmkZGT8g) | 6:28 |
+| Imaging Platform | [Watch on YouTube](https://youtu.be/J_oCaZl245M) | 5:47 |
+
+Narrated walkthroughs of the live stacks: fraud uses the real IEEE-CIS overlay
+(`ieee-raw-001`), and imaging reviews held-out NIH ChestX-ray14 studies. Both videos are
+unlisted on YouTube. Scripts: [`AIML-01-demo-script.md`](AIML-01-demo-script.md),
+[`AIML-02-demo-script.md`](AIML-02-demo-script.md).
 
 ## Static showcase
 

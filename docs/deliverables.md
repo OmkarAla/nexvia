@@ -10,6 +10,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 ## Start here
 
 - Static showcase (snapshot): <https://nexvia-showcase.vercel.app/>
+- Demo recordings: [Fraud Platform (6:28)](https://youtu.be/7WXZmkZGT8g), [Imaging Platform (5:47)](https://youtu.be/J_oCaZl245M)
 - Fraud: [`AIML-01/README.md`](../AIML-01/README.md) - `cd AIML-01 && docker compose up --build`
 - Imaging: [`AIML-02/README.md`](../AIML-02/README.md) - `cd AIML-02 && docker compose up --build`
 - Architecture decisions: [`docs/decisions.md`](decisions.md)
@@ -60,7 +61,7 @@ Two end-to-end machine learning systems built during a project-based internship:
 | Tests | 84 backend (fraud, incl. 3 integration), 38 backend (imaging), 12 + 2 frontend |
 | Screenshots | Both projects |
 | Presentation decks | `presentations/AIML-01.pptx`, `presentations/AIML-02.pptx` |
-| Screen recordings | Pending - scripts in each demo outline |
+| Screen recordings | [Fraud Platform (6:28)](https://youtu.be/7WXZmkZGT8g), [Imaging Platform (5:47)](https://youtu.be/J_oCaZl245M) - unlisted YouTube |
 | Public repo + history | This repository |
 
 ## Datasets and models
